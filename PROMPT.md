@@ -83,19 +83,19 @@ O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e res
 - Doodles na margem: coração, estrelinha, setinha apontando "você ↓"
 - Assinatura no final: "com amor, **seu namorado**" + rabisco de coração
 
-**Texto da carta** (tom de garoto adolescente, carinhoso e engraçadinho):
+**Texto da carta** (bem informal, jeito de mensagem: "vc", "mt", "kkkk", com os apelidos fofinho, fofis, gatinha, lindinha e cuti):
 
-> julinda,
+> oi ~~julia~~ julinda,
 >
-> não é aniversário, não é data especial, não é nada. eu só tava aqui pensando em você (de novo) e resolvi fazer isso.
+> então, não tem motivo nenhum pra essa carta. não é mêsversário nem nada, eu só tava aqui de boa e pensei em vc. tipo sempre kkkk
 >
-> queria te lembrar de umas coisas. primeiro: teu cabelo é injusto de tão bonito. segundo: teus olhos. não tenho nem argumento, só olho e esqueço o que ia falar. terceiro: esse teu rostinho fofinho que dá vontade de apertar o dia inteiro.
+> aí resolvi te falar umas coisas. teu cabelo é lindo demais, sério, fico reparando toda hora. teus olhos então nem se fala, vc olha pra mim e eu fico meio bobo. e esse rostinho fofinho?? dá vontade de apertar o dia inteiro, sua fofis
 >
-> mas sabe o que eu mais gosto? você ser engraçada. a gente rindo de coisa nenhuma é tipo meu momento favorito do dia.
+> e vc é engraçada demais, gatinha. a gente ri de cada besteira nada a ver que nem faz sentido e eu amo mt isso
 >
-> então é isso. só queria que você soubesse que alguém aqui é muito sortudo, e esse alguém sou eu.
+> enfim, era só isso msm. te amo mt, lindinha. vc é mt cuti 🥺
 >
-> com amor,
+> bjss,
 > seu namorado ♡
 
 ### Cena 3: Nosso álbum (polaroids)
