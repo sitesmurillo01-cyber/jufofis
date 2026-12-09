@@ -353,10 +353,7 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
 .verso .assin{color:var(--cereja); font-size:21px}
 .nav-varal{display:flex; align-items:center; justify-content:center; gap:4px}
 .seta{width:44px; height:44px; font-size:28px; color:var(--vinho)}
-.pontos{display:flex}
-.pontos button{width:30px; height:44px; display:grid; place-items:center; color:var(--rosado); transition:scale .3s,color .3s}
-.pontos button svg{width:16px}
-.pontos button[aria-current="true"]{color:var(--cereja); scale:1.3}
+.contagem{font-size:22px; min-width:70px; color:var(--vinho)}
 
 /* potinho */
 .pote{display:block; width:150px; margin:10px auto 0; transform-origin:50% 90%}
@@ -368,6 +365,51 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
 .bilhete::before{content:""; position:absolute; top:-10px; left:50%; width:70px; height:20px; translate:-50%; rotate:4deg; background:rgba(255,210,122,.7)}
 .bilhete.abre{animation:abre .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes abre{from{transform:translateY(-80px) scale(.2) rotate(25deg); opacity:0}}
+
+/* corujinhas que falam */
+.dica-coruja{font-size:19px; opacity:.75; margin-top:4px}
+.coruja-btn{display:block; min-width:44px}
+.pula{animation:pula .55s cubic-bezier(.34,1.56,.64,1)!important}
+@keyframes pula{40%{translate:0 -18px}}
+.balao{position:absolute; top:-4px; z-index:6; translate:-50% -60%; max-width:190px; background:#FFFCF7; color:var(--tinta); font-size:20px; line-height:1.15;
+  padding:6px 12px; border:2px solid var(--tinta); border-radius:16px 16px 16px 4px; box-shadow:2px 3px 0 var(--cereja)}
+.balao.fala{animation:fala .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fala{from{scale:.3; opacity:0}}
+
+/* saudadômetro */
+.saudade-coruja{width:120px; margin:10px auto 0}
+.saudade-coruja .coruja{width:100%}
+.treme .coruja{animation:treme .25s infinite}
+.humor{font-size:24px; color:var(--vinho); margin-top:4px}
+#saudade{-webkit-appearance:none; appearance:none; width:calc(100% - 50px); height:18px; margin:16px 0 4px; border-radius:12px; border:2px solid var(--tinta);
+  background:linear-gradient(90deg,var(--cereja) var(--p,50%),var(--blush) var(--p,50%))}
+#saudade::-webkit-slider-thumb{-webkit-appearance:none; width:42px; height:42px; border:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23C8102E' stroke='%232B1416' stroke-width='1.4' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z'/></svg>") center/contain no-repeat}
+#saudade::-moz-range-thumb{width:42px; height:42px; border:0; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23C8102E' stroke='%232B1416' stroke-width='1.4' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z'/></svg>") center/contain no-repeat}
+.avisar{text-decoration:none; width:fit-content}
+
+/* jogo da memória */
+.memoria{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:14px 14px 6px}
+.carta{aspect-ratio:3/4; perspective:600px}
+.carta .giro{height:100%}
+.c-verso,.c-frente{grid-area:1/1; -webkit-backface-visibility:hidden; backface-visibility:hidden; border:2px solid var(--tinta); border-radius:7px; overflow:hidden}
+.c-verso{display:grid; place-items:center; color:var(--cereja); background:repeating-linear-gradient(45deg,rgba(244,182,185,.4) 0 6px,#FFFCF7 6px 12px)}
+.c-verso svg{width:42%}
+.c-frente{transform:rotateY(180deg)}
+.c-frente img{width:100%; height:100%; object-fit:cover; object-position:50% 30%}
+.aberta .giro{transform:rotateY(180deg)}
+.par .c-frente{border-color:var(--cereja); box-shadow:0 0 0 3px var(--rosado)}
+.par{animation:pula .55s cubic-bezier(.34,1.56,.64,1)}
+.placar{font-size:20px; color:#8a6b6b; margin-top:6px}
+.vitoria{font-size:24px; color:var(--cereja); margin:8px 16px 0; animation:fala .5s cubic-bezier(.34,1.56,.64,1)}
+.link-fofo{font-size:21px; color:var(--cereja); text-decoration:underline wavy; text-underline-offset:5px; min-height:44px; margin-top:4px}
+
+/* raspadinha */
+.raspa{position:relative; width:min(280px,calc(100% - 40px)); height:130px; margin:14px auto 6px; display:grid; place-items:center;
+  background:#FFE3E6; border:2.5px dashed var(--cereja); border-radius:12px}
+.premio{font-size:26px; line-height:1.15; padding:0 14px; color:var(--vinho)}
+#raspa-canvas{position:absolute; inset:0; width:100%; height:100%; border-radius:10px; touch-action:none; cursor:grab; transition:opacity .6s}
+.raspada #raspa-canvas{opacity:0; pointer-events:none}
+.raspada .premio{animation:fala .5s cubic-bezier(.34,1.56,.64,1)}
 
 /* beijinho */
 .corujas-beijo{position:relative; display:flex; justify-content:center}
@@ -520,8 +562,10 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
     <p class="saudacao"><span id="saudacao">oi</span>, julinda
       <svg class="rabisco" viewBox="0 0 100 100" width="30" aria-hidden="true"><path pathLength="1" d="M50 85C20 62 8 40 22 25 34 13 48 22 50 34 53 20 68 12 79 24 92 40 78 62 50 85" fill="none" stroke="#C8102E" stroke-width="8" stroke-linecap="round" filter="url(#tremido)" style="--d:.6s"/></svg>
     </p>
-    <div class="galho" aria-hidden="true">
-      <svg class="ramo" viewBox="0 0 400 50" preserveAspectRatio="none">
+    <p class="dica-coruja">toca nas corujinhas ↓</p>
+    <div class="galho">
+      <p class="balao" id="balao" hidden></p>
+      <svg class="ramo" aria-hidden="true" viewBox="0 0 400 50" preserveAspectRatio="none">
         <g filter="url(#tremido)" stroke="#2B1416" stroke-width="2.5" stroke-linejoin="round">
           <path d="M-10 32C80 20 160 42 240 30S360 24 410 36" fill="none" stroke="#7A4B35" stroke-width="10" stroke-linecap="round"/>
           <path d="M300 30q18-16 38-14" fill="none" stroke="#7A4B35" stroke-width="5" stroke-linecap="round"/>
@@ -532,10 +576,10 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
         </g>
       </svg>
       <div class="corujas" id="corujas-galho">
-        <svg class="pop" viewBox="0 0 24 24"><use href="#cor"/></svg>
-        <svg class="mini" viewBox="0 0 24 24" style="--x:-12px;--g:-20deg"><use href="#cor"/></svg>
-        <svg class="mini" viewBox="0 0 24 24" style="--x:8px;--g:18deg;animation-delay:1s;color:#F4B6B9"><use href="#cor"/></svg>
-        <svg class="mini" viewBox="0 0 24 24" style="--x:18px;--g:25deg;animation-delay:2s;color:#E8475F"><use href="#cor"/></svg>
+        <svg class="pop" viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:-12px;--g:-20deg" aria-hidden="true"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:8px;--g:18deg;animation-delay:1s;color:#F4B6B9" aria-hidden="true"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:18px;--g:25deg;animation-delay:2s;color:#E8475F" aria-hidden="true"><use href="#cor"/></svg>
       </div>
     </div>
     <h2 class="titulo">nosso cantinho</h2>
@@ -557,10 +601,21 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
         <li class="pendurada">
           <div class="pendura">
             <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: abraçadinhos">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-abracadinhos.webp" alt="nós dois abraçadinhos com coraçõezinhos" loading="lazy" width="720" height="1280"><span class="leg">abraçadinhos</span></span>
+                <span class="verso"><span>minha foto favorita: vc encostadinha em mim</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
             <button class="cartao" aria-label="virar a foto: os cachorrinhos">
               <span class="giro">
                 <span class="frente"><img src="assets/foto-cachorrinhos.webp" alt="nós dois com filtro de cachorrinho rosa" loading="lazy" width="720" height="1280"><span class="leg">os cachorrinhos</span></span>
-                <span class="verso"><span>o dia que a gente virou cachorrinho e vc ficou a coisa mais fofa do mundo (com focinho e tudo)</span><span class="assin">murillo ♡</span></span>
+                <span class="verso"><span>o dia que a gente virou cachorrinho e vc ficou a coisa mais fofa do mundo</span><span class="assin">murillo ♡</span></span>
               </span>
             </button>
           </div>
@@ -579,10 +634,65 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
         <li class="pendurada">
           <div class="pendura">
             <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: os bebezinhos">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-bebezinhos.webp" alt="nós dois de chupeta e óculos redondos" loading="lazy" width="720" height="1280"><span class="leg">os bebezinhos</span></span>
+                <span class="verso"><span>a babyzinha e o babyzinho de chupeta kkkk</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: biquinho de franjinha">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-biquinho.webp" alt="vc de franjinha rosa fazendo biquinho" loading="lazy" width="720" height="1280"><span class="leg">biquinho de franjinha</span></span>
+                <span class="verso"><span>esse biquinho aí é pra mim né</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: bochechudos">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-bochechudos.webp" alt="nós dois de bochecha inflada" loading="lazy" width="720" height="1280"><span class="leg">bochechudos</span></span>
+                <span class="verso"><span>a gente de baiacu kkkk eu amo essa</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: spa day">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-spa.webp" alt="nós dois com toalha na cabeça e óculos" loading="lazy" width="720" height="1280"><span class="leg">spa day</span></span>
+                <span class="verso"><span>saindo do banho chiques demais</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
             <button class="cartao" aria-label="virar a foto: estilosos no frio">
               <span class="giro">
                 <span class="frente"><img src="assets/foto-cachecol.webp" alt="nós dois com filtro de cachecol xadrez e óculos" loading="lazy" width="720" height="1280"><span class="leg">estilosos no frio</span></span>
                 <span class="verso"><span>estilosos até no frio, admite kkkk</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: banana e morango">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-banana-morango.webp" alt="eu de banana e vc de morango" loading="lazy" width="720" height="1280"><span class="leg">banana e morango</span></span>
+                <span class="verso"><span>eu banana, vc morango. combinação perfeita</span><span class="assin">murillo ♡</span></span>
               </span>
             </button>
           </div>
@@ -598,12 +708,51 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
             </button>
           </div>
         </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: modo vilão">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-modo-vilao.webp" alt="nós dois com filtro vermelho e laser nos olhos" loading="lazy" width="720" height="1280"><span class="leg">modo vilão</span></span>
+                <span class="verso"><span>a dupla do mal (só que fofa)</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
     </ul>
     <div class="nav-varal">
       <button class="seta" id="ant" aria-label="foto anterior">←</button>
-      <div class="pontos" id="pontos"></div>
+      <p class="contagem" id="contagem" aria-live="polite">1 de 11</p>
       <button class="seta" id="prox" aria-label="próxima foto">→</button>
     </div>
+  </div>
+
+  <div class="bloco" style="rotate:.6deg">
+    <h3 class="sub">quanta saudade vc tá sentindo?</h3>
+    <div class="saudade-coruja" id="saudade-coruja" aria-hidden="true"></div>
+    <p class="humor"><span id="saudade-txt"></span> · <b id="saudade-n"></b></p>
+    <input type="range" id="saudade" min="0" max="100" value="60" aria-label="nível de saudade">
+    <a class="btn-beijo avisar" id="avisar" href="https://wa.me/" target="_blank" rel="noopener">avisar o murillo 📲</a>
+  </div>
+
+  <div class="bloco" style="rotate:-.6deg">
+    <h3 class="sub">jogo da memória</h3>
+    <p class="dica-peq">acha os pares das nossas fotinhas</p>
+    <div class="memoria" id="memoria"></div>
+    <p class="placar"><span id="jogadas"></span> · <span id="recorde"></span></p>
+    <p class="vitoria" id="vitoria" hidden>achou todos!! vc ganhou um beijinho de verdade 😚</p>
+    <button class="link-fofo" id="de-novo">jogar de novo ↺</button>
+  </div>
+
+  <div class="bloco" style="rotate:.8deg">
+    <h3 class="sub">raspadinha da sorte</h3>
+    <p class="dica-peq">raspa com o dedo ♡</p>
+    <div class="raspa" id="raspa">
+      <p class="premio" id="premio" aria-live="polite"></p>
+      <canvas id="raspa-canvas" aria-label="raspadinha: raspa com o dedo pra ver o prêmio"></canvas>
+    </div>
+    <p class="dica-peq">(apresentar ao murillo pra resgatar)</p>
+    <button class="link-fofo" id="outra">raspar outra ↺</button>
   </div>
 
   <div class="bloco" style="rotate:.7deg">
@@ -908,7 +1057,24 @@ $('#ceu').classList.toggle('noite', noite);
 $('#enfeites-ceu').innerHTML = noite
   ? lua() + Array.from({length: 12}, (_, i) => `<svg class="estrela" viewBox="0 0 24 24" style="left:${8 + Math.random() * 86}%;top:${6 + Math.random() * 40}%;width:${6 + Math.random() * 9}px;animation-delay:${-i * .37}s"><use href="#estrela"/></svg>`).join('')
   : sol() + `<span class="nuvem" style="top:22%;animation-duration:26s;animation-delay:-6s">${NUVEM}</span><span class="nuvem" style="top:4%;width:54px;animation-duration:34s;animation-delay:-20s">${NUVEM}</span>`;
-$('#corujas-galho').insertAdjacentHTML('beforeend', coruja('ela') + coruja('ele'));
+// data-quem (e não data-t, que é do contador)
+$('#corujas-galho').insertAdjacentHTML('beforeend', ['ela', 'ele'].map(q => `<button class="coruja-btn" data-quem="${q}" aria-label="corujinha ${q === 'ela' ? 'da julinda' : 'do murillo'}">${coruja(q)}</button>`).join(''));
+const FALAS = {
+  ela: ['hihi 🥰', 'cadê o murillo?', 'tô com soninho', 'me dá um beijinho', 'fofis ♡'],
+  ele: ['te amo julinda', 'vc é linda', 'quer namorar comigo? ah é, já namora kkkk', 'babyzinha ♡', 'minha moranguinha 🍓'],
+};
+let balaoT;
+$('#corujas-galho').addEventListener('click', e => {
+  const b = e.target.closest('.coruja-btn');
+  if (!b) return;
+  const svg = b.firstElementChild, balao = $('#balao'), falas = FALAS[b.dataset.quem];
+  svg.classList.remove('pula'); void svg.offsetWidth; svg.classList.add('pula');
+  balao.textContent = falas[Math.random() * falas.length | 0];
+  const g = $('.galho').getBoundingClientRect(), r = b.getBoundingClientRect();
+  balao.style.left = Math.min(g.width - 100, Math.max(100, r.left + r.width / 2 - g.left)) + 'px';
+  balao.hidden = false; balao.classList.remove('fala'); void balao.offsetWidth; balao.classList.add('fala');
+  clearTimeout(balaoT); balaoT = setTimeout(() => balao.hidden = true, 2300);
+});
 $('#corujas-beijo').insertAdjacentHTML('beforeend', coruja('ela') + coruja('ele'));
 
 // próximo mêsversário: todo dia 8 (horário de Brasília)
@@ -928,15 +1094,12 @@ $('#mes').textContent = mesversario(Date.now());
 $('#mes').classList.toggle('hoje', $('#mes').textContent.startsWith('hoje'));
 
 // varal de fotinhas
-const varal = $('#varal'), fotos = [...varal.children], pontosEl = $('#pontos');
+const varal = $('#varal'), fotos = [...varal.children];
 let atual = -1;
 fotos.forEach((li, i) => {
   li.style.setProperty('--i', i);
   li.querySelector('.cartao').addEventListener('click', () => i === atual ? li.classList.toggle('virada') : irPara(i));
-  pontosEl.insertAdjacentHTML('beforeend', `<button aria-label="foto ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg></button>`);
 });
-const pontos = [...pontosEl.children];
-pontos.forEach((b, i) => b.addEventListener('click', () => irPara(i)));
 $('#ant').addEventListener('click', () => irPara(atual - 1));
 $('#prox').addEventListener('click', () => irPara(atual + 1));
 function irPara(i){
@@ -950,16 +1113,14 @@ function marcar(){ // a foto mais perto do meio vira a "ativa"
   if (i === atual) return;
   atual = i;
   fotos.forEach((li, k) => { li.classList.toggle('ativa', k === i); if (k !== i) li.classList.remove('virada'); });
-  pontos.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+  $('#contagem').textContent = `${i + 1} de ${fotos.length}`;
 }
 varal.addEventListener('scroll', () => requestAnimationFrame(marcar), {passive: true});
 
 // potinho de bilhetinhos
 const bilhetes = [
-  'lembrete do dia: vc é linda demais', 'o murillo tá pensando em vc agora (fato comprovado)', 'vale um abraço bem apertado. não expira',
-  'vale um beijinho. pode cobrar', 'bebe água, lindinha 💧', 'vc é a pessoa mais engraçada que eu conheço kkkk',
-  'se o dia tiver ruim, lembra que alguém aqui acha vc incrível', 'teu sorriso é meu favorito, só isso', 'vc é mt cuti, nem adianta negar',
-  'julinda + murillo = ♡', 'vale um rolê com o murillo, é só chamar', 'obrigado por existir, fofis',
+  'te amo meu amorzinhooo', 'to morrendo de saudades', 'grrrrr 😡 😡', 'fofis',
+  'queria tar com a babyzinha agr...', 'vc eh a menina mais linda do mundoo', 'cadê minha julindaaa 🥺', 'me da um beijinhooo 😚',
 ];
 let ultimo = -1;
 $('#pote').addEventListener('click', () => {
@@ -985,6 +1146,107 @@ $('#btn-beijo').addEventListener('click', e => {
   if (navigator.vibrate) navigator.vibrate(25);
 });
 
+// saudadômetro
+const saudade = $('#saudade');
+$('#saudade-coruja').innerHTML = coruja('ela');
+function atualizaSaudade(){
+  const v = +saudade.value;
+  const humor = v < 25 ? 'de boa 😌' : v < 55 ? 'com saudadinha 🥺' : v < 85 ? 'com muita saudade 😢' : 'SAUDADE NÍVEL MÁXIMO 😭';
+  $('#saudade-txt').textContent = humor;
+  $('#saudade-n').textContent = v + '%';
+  saudade.style.setProperty('--p', v + '%');
+  $('#saudade-coruja').classList.toggle('triste', v >= 55);
+  $('#saudade-coruja').classList.toggle('treme', v >= 85);
+  $('#avisar').href = 'https://wa.me/?text=' + encodeURIComponent(`murillo, minha saudade tá em ${v}% 🥺 vem cá`);
+}
+saudade.addEventListener('input', atualizaSaudade);
+atualizaSaudade();
+
+// jogo da memória
+const PARES = ['abracadinhos', 'cachorrinhos', 'bebezinhos', 'biquinho', 'bochechudos', 'spa'];
+let jogadas = 0, abertas = [], travado = false, achados = 0;
+const mostraPlacar = () => {
+  $('#jogadas').textContent = `jogadas: ${jogadas}`;
+  $('#recorde').textContent = guarda.get('recorde') ? `recorde: ${guarda.get('recorde')}` : 'sem recorde ainda';
+};
+function novoJogo(){
+  jogadas = 0; abertas = []; travado = false; achados = 0;
+  const cartas = [...PARES, ...PARES];
+  for (let i = cartas.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [cartas[i], cartas[j]] = [cartas[j], cartas[i]]; }
+  $('#memoria').innerHTML = cartas.map(f => `<button class="carta" data-f="${f}" aria-label="carta virada"><span class="giro"><span class="c-verso"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg></span><span class="c-frente"><img src="assets/foto-${f}.webp" alt="" loading="lazy"></span></span></button>`).join('');
+  $('#vitoria').hidden = true;
+  mostraPlacar();
+}
+$('#memoria').addEventListener('click', e => {
+  const c = e.target.closest('.carta');
+  if (!c || travado || c.classList.contains('aberta')) return;
+  c.classList.add('aberta'); c.setAttribute('aria-label', 'foto ' + c.dataset.f);
+  abertas.push(c);
+  if (abertas.length < 2) return;
+  jogadas++; mostraPlacar();
+  const [a, b] = abertas; abertas = [];
+  if (a.dataset.f === b.dataset.f) {
+    a.classList.add('par'); b.classList.add('par');
+    if (++achados === PARES.length) {
+      if (!guarda.get('recorde') || jogadas < +guarda.get('recorde')) guarda.set('recorde', jogadas);
+      mostraPlacar(); $('#vitoria').hidden = false;
+      if (!reduzido) chuva();
+      if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+    }
+  } else {
+    travado = true;
+    setTimeout(() => { [a, b].forEach(x => { x.classList.remove('aberta'); x.setAttribute('aria-label', 'carta virada'); }); travado = false; }, 900);
+  }
+});
+$('#de-novo').addEventListener('click', novoJogo);
+novoJogo();
+
+// raspadinha
+const PREMIOS = ['vale um abraço de urso 🐻', 'vale um sorvete pago pelo murillo 🍦', 'vale escolher o filme 🎬', 'vale 10 beijinhos 😚', 'vale um dia inteiro de carinho 🥰', 'vale um passeio com o murillo 🌳'];
+const cv = $('#raspa-canvas'), cx = cv.getContext('2d');
+let raspando = false, revelado = false, ultimoPremio = -1;
+function novaRaspadinha(){
+  let i; do i = Math.random() * PREMIOS.length | 0; while (i === ultimoPremio);
+  ultimoPremio = i;
+  $('#premio').textContent = '';
+  $('#raspa').classList.remove('raspada'); revelado = false;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.globalCompositeOperation = 'source-over';
+  const g = cx.createLinearGradient(0, 0, r.width, r.height);
+  g.addColorStop(0, '#cfcfd8'); g.addColorStop(.5, '#f4f4f7'); g.addColorStop(1, '#bcbcc8');
+  cx.fillStyle = g; cx.fillRect(0, 0, r.width, r.height);
+  cx.textAlign = 'center'; cx.fillStyle = 'rgba(200,16,46,.3)'; cx.font = '20px Caveat, cursive';
+  for (let y = 22; y < r.height; y += 30) for (let x = 18 + (y % 60 ? 15 : 0); x < r.width; x += 34) cx.fillText('♡', x, y);
+  cx.fillStyle = '#7A0A1E'; cx.font = '700 32px Caveat, cursive'; cx.fillText('raspa aqui ♡', r.width / 2, r.height / 2 + 10);
+  // o prêmio só entra no DOM depois de pintar a capa, pra não aparecer antes
+  setTimeout(() => $('#premio').textContent = PREMIOS[i], 50);
+}
+function raspar(e){
+  if (!raspando || revelado) return;
+  const r = cv.getBoundingClientRect();
+  cx.globalCompositeOperation = 'destination-out';
+  cx.beginPath(); cx.arc(e.clientX - r.left, e.clientY - r.top, 22, 0, Math.PI * 2); cx.fill();
+}
+function conferirRaspa(){
+  raspando = false;
+  if (revelado) return;
+  const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+  let vazio = 0, total = 0;
+  for (let i = 3; i < d.length; i += 64) { total++; if (d[i] === 0) vazio++; }
+  if (vazio / total < .5) return;
+  revelado = true;
+  $('#raspa').classList.add('raspada');
+  if (!reduzido) estouro(cv.getBoundingClientRect());
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+cv.addEventListener('pointerdown', e => { raspando = true; cv.setPointerCapture(e.pointerId); raspar(e); });
+cv.addEventListener('pointermove', raspar);
+cv.addEventListener('pointerup', conferirRaspa);
+cv.addEventListener('pointercancel', conferirRaspa);
+$('#outra').addEventListener('click', novaRaspadinha);
+
 // entrar / voltar
 function entrarCantinho(){
   guarda.set('aceitou', '1');
@@ -992,6 +1254,7 @@ function entrarCantinho(){
   window.scrollTo(0, 0);
   $('#ceu .rabisco').classList.add('visivel');
   atual = -1; marcar();
+  document.fonts.ready.then(novaRaspadinha); // o canvas precisa estar visível pra ter tamanho
   document.querySelectorAll('#cantinho video').forEach(v => v.play().catch(() => {}));
 }
 $('#ir-cantinho').addEventListener('click', () => { if (!reduzido) chuva(); entrarCantinho(); });

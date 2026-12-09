@@ -269,3 +269,91 @@ O destaque do cantinho:
 - [ ] O beijinho anima as corujinhas e o contador fica salvo
 - [ ] O céu muda entre dia e noite
 - [ ] "reler a cartinha" volta pro envelope
+
+---
+
+# Parte 3: cantinho mais fofo e mais interativo 🦉🎀
+
+## 0. Objetivo
+O cantinho deixa de ser só pra **ver** e passa a ser pra **brincar**. Cada bloco tem que ter algo pra ela tocar, arrastar, raspar ou descobrir, e cada interação termina com uma recompensa fofa: coração, frase, animação ou vibração. Tudo continua no mesmo estilo de papel, tinta vermelha e corujinhas, sem cara de app e sem "AI slop".
+
+## 1. Mais fotos: o álbum vira um varal de 11 fotinhas
+Fotos novas, com legenda na frente e bilhetinho no verso (escrito à mão, informal):
+
+| foto | legenda (frente) | verso |
+|---|---|---|
+| abraçadinhos (coraçõezinhos rosa) | abraçadinhos | minha foto favorita: vc encostadinha em mim |
+| cachorrinhos | os cachorrinhos | o dia que a gente virou cachorrinho e vc ficou a coisa mais fofa do mundo |
+| vídeo do beijinho | o beijinho roubado | flagra oficial do beijinho roubado. roubaria de novo 1000x |
+| chupeta + óculos redondos | os bebezinhos | a babyzinha e o babyzinho de chupeta kkkk |
+| peruca rosa + biquinho | biquinho de franjinha | esse biquinho aí é pra mim né |
+| bochechas infladas | bochechudos | a gente de baiacu kkkk eu amo essa |
+| toalha na cabeça + óculos | spa day | saindo do banho chiques demais |
+| cachecol xadrez | estilosos no frio | estilosos até no frio, admite kkkk |
+| banana + morango | banana e morango | eu banana, vc morango. combinação perfeita |
+| balaclava | a dupla perigosa | a dupla mais perigosa do brasil (perigosa de fofa) |
+| filtro vermelho com laser nos olhos | modo vilão | a dupla do mal (só que fofa) |
+
+- Com 11 fotos, as bolinhas de coração viram um contadorzinho manuscrito **"3 de 11"** entre as setinhas.
+- Abre na foto **abraçadinhos** (a mais fofa).
+
+## 2. Corujinhas que respondem ao toque
+- No galho do céu aparece a dica *"toca nas corujinhas ↓"*.
+- **Tocou na corujinha dela**: ela dá um pulinho, fica com as bochechas mais vermelhas e aparece um balãozinho de fala de papel, como "hihi 🥰", "cadê o murillo?", "tô com soninho" ou "me dá um beijinho".
+- **Tocou na corujinha dele**: pulinho e balão com "te amo julinda", "vc é linda", "quer namorar comigo? ah é, já namora kkkk" ou "babyzinha ♡".
+- Cada toque solta um coraçãozinho. O balão some sozinho depois de ~2s.
+
+## 3. Saudadômetro 📲
+- Título: **"quanta saudade vc tá sentindo?"**
+- Um **slider** grosso e fofo: trilho de papel e um bolinho de coração como botão de arrastar.
+- Uma corujinha grande muda de humor conforme o valor: **de boa 😌 → com saudadinha 🥺 → com muita saudade 😢 → SAUDADE NÍVEL MÁXIMO 😭**, com a porcentagem escrita à mão.
+- Botão **"avisar o murillo 📲"**: abre o WhatsApp com a mensagem pronta, *"murillo, minha saudade tá em 87% 🥺 vem cá"*, e ela só escolhe o contato dele (`wa.me/?text=`). É a única coisa do cantinho que chega de verdade até ele.
+
+## 4. Jogo da memória das fotinhas 🧠
+- Doze cartinhas (6 pares) com as fotos de vocês, viradas pra baixo. O verso de cada carta é um papel creme com coraçãozinho vermelho.
+- Ela vira duas por vez. Se formar par, as duas ficam com borda de coração e dão um pulinho; se não, desviram depois de ~0,9s.
+- Contador de **jogadas** e de **recorde** (guardado no aparelho).
+- Ao achar todos os pares: chuva de corações e a mensagem **"achou todos!! vc ganhou um beijinho de verdade 😚"**, com o botão "jogar de novo" (embaralha outra vez).
+
+## 5. Raspadinha da sorte 🎟️
+- Um bilhetinho prateado em `<canvas>` com coraçõezinhos e o texto "raspa aqui ♡".
+- Ela **raspa com o dedo**. Quando já raspou mais ou menos metade, o resto some sozinho e o prêmio aparece com coraçõezinhos:
+  - "vale um abraço de urso 🐻"
+  - "vale um sorvete pago pelo murillo 🍦"
+  - "vale escolher o filme 🎬"
+  - "vale 10 beijinhos 😚"
+  - "vale um dia inteiro de carinho 🥰"
+  - "vale um passeio com o murillo 🌳"
+- Embaixo vem *"(apresentar ao murillo pra resgatar)"* e o botão "raspar outra".
+
+## 6. Potinho de bilhetinhos (textos novos)
+Os bilhetes passam a ser exatamente estes, no jeitinho dele:
+- "te amo meu amorzinhooo"
+- "to morrendo de saudades"
+- "grrrrr 😡 😡"
+- "fofis"
+- "queria tar com a babyzinha agr..."
+- "vc eh a menina mais linda do mundoo"
+- "cadê minha julindaaa 🥺"
+- "me da um beijinhooo 😚"
+
+## 7. Ordem do cantinho
+1. céu + corujinhas interativas
+2. ingresso (contador + mêsversário)
+3. varal de fotinhas (11)
+4. saudadômetro
+5. jogo da memória
+6. raspadinha
+7. potinho de bilhetinhos
+8. mandar beijinho
+9. rodapé
+
+## 8. Técnico e checklist
+- Continua sendo um `index.html` só, sem libs. O canvas da raspadinha usa `destination-out` e calcula quanto já foi raspado por amostragem de pixels.
+- Tudo funciona com o dedo (pointer events) e cada botão tem área de no mínimo 44px.
+- [ ] As 11 fotos aparecem no varal, com contador "N de 11"
+- [ ] As corujinhas respondem ao toque com balãozinho
+- [ ] O saudadômetro muda o humor e abre o WhatsApp com o texto certo
+- [ ] O jogo da memória funciona até o fim e guarda o recorde
+- [ ] A raspadinha revela o prêmio depois de raspar mais ou menos metade
+- [ ] O potinho usa os 8 bilhetes novos
