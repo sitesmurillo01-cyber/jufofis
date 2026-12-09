@@ -271,6 +271,115 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
 .musica[aria-pressed="false"] svg{animation-play-state:paused; opacity:.6}
 @keyframes gira{to{transform:rotate(360deg)}}
 
+/* ===================== nosso cantinho ===================== */
+#cantinho{display:none; max-width:480px; margin:0 auto; padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.no-cantinho .intro,.no-cantinho .conteudo{display:none!important}
+.no-cantinho #cantinho{display:block; animation:entra .9s ease-out}
+.no-cantinho .musica{display:grid}
+.no-cantinho{background-image:repeating-linear-gradient(0deg,rgba(244,182,185,.22) 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,rgba(244,182,185,.22) 0 16px,transparent 16px 32px)}
+@keyframes entra{from{opacity:0; transform:translateY(24px)}}
+.ir-cantinho{margin-top:24px; font-size:24px; opacity:0; pointer-events:none; transition:opacity 1s 2.4s}
+.mostrar .ir-cantinho{opacity:1; pointer-events:auto}
+
+/* céu */
+.ceu{position:relative; overflow:hidden; background:var(--blush); color:var(--vinho); text-align:center;
+  padding:calc(30px + env(safe-area-inset-top)) 16px 20px; border-radius:0 0 30px 30px; box-shadow:0 6px 0 -1px var(--papel-2)}
+.ceu.noite{background:#3B1424; color:var(--papel)}
+.ceu.noite .titulo{color:var(--papel)}
+#enfeites-ceu > *{position:absolute}
+.astro{top:calc(10px + env(safe-area-inset-top)); left:14px; width:58px}
+.raios{transform-box:fill-box; transform-origin:center; animation:gira 20s linear infinite}
+.nuvem{width:74px; animation:nuvem linear infinite}
+@keyframes nuvem{from{translate:-100px 0}to{translate:560px 0}}
+.estrela{width:10px; color:#FFE9A8; animation:brilha 2.4s ease-in-out infinite}
+@keyframes brilha{50%{opacity:.2; scale:.5}}
+.saudacao{font-size:30px; position:relative; margin-top:46px; display:inline-flex; align-items:center; gap:4px}
+.galho{position:relative; height:150px; margin:4px -16px 0}
+.ramo{position:absolute; left:0; bottom:6px; width:100%; height:48px}
+.galho .corujas{position:absolute; left:50%; bottom:26px; translate:-50% 0; display:flex}
+.corujas .coruja{width:98px; transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.galho .coruja.ela{rotate:9deg; margin-right:-10px}
+.galho .coruja.ele{rotate:-3deg}
+.corujas.beijo .coruja.ela{transform:translateX(9px) rotate(14deg)}
+.corujas.beijo .coruja.ele{transform:translateX(-9px) rotate(-14deg)}
+.corujas .pop{top:-8px}
+.ceu .titulo{margin-top:2px; position:relative}
+
+/* ingresso */
+.ingresso{margin:30px 14px 0; background:var(--cereja); color:var(--papel); text-align:center; padding:14px 26px 18px; rotate:1deg; border-radius:10px;
+  -webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 14px at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat}
+.ingresso .topo{font-size:17px; letter-spacing:.06em; border-bottom:2px dashed rgba(255,246,236,.5); padding-bottom:8px; margin-bottom:8px}
+.ingresso .mao{font-size:24px; line-height:1}
+.ingresso .n{font-family:var(--serif); font-style:italic; font-weight:700; font-size:84px; line-height:1}
+.ingresso .peq{font-size:19px; margin-top:6px; opacity:.92}
+.ingresso .mes{font-size:21px; margin-top:10px; background:rgba(255,246,236,.16); border-radius:8px; padding:4px 10px; display:inline-block}
+.ingresso .mes.hoje{animation:respira 1.2s ease-in-out infinite}
+
+/* blocos de papel */
+.bloco{position:relative; margin:40px 12px 0; padding:26px 0 20px; background:#FFFCF7; border-radius:6px; text-align:center;
+  box-shadow:0 2px 0 var(--papel-2),0 16px 24px -16px rgba(122,10,30,.4)}
+.bloco::before{content:""; position:absolute; top:-12px; left:50%; width:100px; height:26px; translate:-50%; rotate:-3deg;
+  background:repeating-linear-gradient(45deg,rgba(200,16,46,.28) 0 8px,rgba(244,182,185,.5) 8px 16px)}
+.sub{font-family:var(--serif); font-style:italic; font-weight:700; font-size:28px; color:var(--vinho); line-height:1.1}
+.dica-peq{font-size:19px; color:#8a6b6b}
+
+/* varal de fotinhas */
+.varal{list-style:none; display:flex; position:relative; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+  padding:10px calc(50% - 105px) 26px; scrollbar-width:none}
+.varal::-webkit-scrollbar{display:none}
+.pendurada{flex:0 0 210px; position:relative; scroll-snap-align:center; padding-top:22px}
+.pendurada::before{content:""; position:absolute; top:0; left:0; right:0; height:24px; border-bottom:2px solid #9b6b52; border-radius:0 0 50% 50%/0 0 100% 100%}
+.pendurada::after{content:""; position:absolute; top:0; left:0; right:0; height:26px; pointer-events:none;
+  background:radial-gradient(circle at 15% 18px,#FFD27A 0 4px,transparent 5px),radial-gradient(circle at 85% 18px,#FFB3BC 0 4px,transparent 5px);
+  filter:drop-shadow(0 0 5px #FFD27A); animation:luz 1.6s ease-in-out infinite alternate; animation-delay:calc(var(--i) * -.6s)}
+@keyframes luz{from{opacity:.45}to{opacity:1}}
+.pendura{position:relative; transform-origin:50% 0; animation:vento 3.4s ease-in-out infinite; animation-delay:calc(var(--i) * -.9s);
+  scale:.86; opacity:.7; transition:scale .45s cubic-bezier(.34,1.56,.64,1),opacity .45s}
+.ativa .pendura{scale:1; opacity:1}
+@keyframes vento{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+.pregador{position:absolute; top:-14px; left:50%; translate:-50%; width:13px; height:32px; z-index:3; border-radius:3px;
+  background:linear-gradient(90deg,#D49A6A 0 44%,#9E6A45 44% 56%,#D49A6A 56%); box-shadow:0 2px 2px rgba(0,0,0,.22)}
+.pregador::after{content:""; position:absolute; left:-2px; right:-2px; top:13px; height:4px; background:#bdbdbd; border-radius:2px}
+.cartao{display:block; width:100%; perspective:900px}
+.giro{display:grid; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.34,1.3,.64,1)}
+.virada .giro{transform:rotateY(180deg)}
+.frente,.verso{grid-area:1/1; -webkit-backface-visibility:hidden; backface-visibility:hidden; background:#FFFCF7; padding:9px 9px 0;
+  box-shadow:0 12px 18px -10px rgba(43,20,22,.45)}
+.frente img,.frente video{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; pointer-events:none; background:var(--papel-2)}
+.frente .leg{display:block; font-size:20px; padding:6px 2px 10px; line-height:1.1}
+.verso{transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; gap:10px; padding:18px 16px; font-size:22px; line-height:28px;
+  background:repeating-linear-gradient(transparent 0 27px,#CFE0EF 27px 28px) #FFFDF8}
+.verso .assin{color:var(--cereja); font-size:21px}
+.nav-varal{display:flex; align-items:center; justify-content:center; gap:4px}
+.seta{width:44px; height:44px; font-size:28px; color:var(--vinho)}
+.pontos{display:flex}
+.pontos button{width:30px; height:44px; display:grid; place-items:center; color:var(--rosado); transition:scale .3s,color .3s}
+.pontos button svg{width:16px}
+.pontos button[aria-current="true"]{color:var(--cereja); scale:1.3}
+
+/* potinho */
+.pote{display:block; width:150px; margin:10px auto 0; transform-origin:50% 90%}
+.pote svg{width:100%; overflow:visible}
+.pote.chacoalha{animation:chacoalha .5s}
+@keyframes chacoalha{20%{rotate:-9deg}40%{rotate:8deg}60%{rotate:-5deg}80%{rotate:3deg}}
+.bilhete{position:relative; margin:16px 26px 0; padding:18px 16px 16px; background:#FFE3E6; font-size:24px; line-height:1.2; rotate:-2deg;
+  box-shadow:0 10px 16px -10px rgba(122,10,30,.45)}
+.bilhete::before{content:""; position:absolute; top:-10px; left:50%; width:70px; height:20px; translate:-50%; rotate:4deg; background:rgba(255,210,122,.7)}
+.bilhete.abre{animation:abre .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes abre{from{transform:translateY(-80px) scale(.2) rotate(25deg); opacity:0}}
+
+/* beijinho */
+.corujas-beijo{position:relative; display:flex; justify-content:center}
+.corujas-beijo .coruja{width:78px}
+.btn-beijo{margin:12px auto 0; display:block; max-width:calc(100% - 28px); background:var(--cereja); color:var(--papel); font-size:23px; font-weight:700; padding:10px 24px; min-height:52px;
+  border:2.5px solid var(--tinta); border-radius:255px 15px 225px 15px/15px 225px 15px 255px; box-shadow:3px 4px 0 var(--tinta); rotate:-1deg}
+.btn-beijo:active{translate:2px 3px; box-shadow:1px 1px 0 var(--tinta)}
+.beijos{font-size:23px; margin-top:12px; color:var(--vinho)}
+
+.rodape-c{text-align:center; margin-top:40px; font-size:22px}
+.rodape-c button{font-size:22px; color:var(--cereja); text-decoration:underline wavy; text-underline-offset:5px; min-height:44px; margin-top:4px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; transition-delay:0s!important}
   html{scroll-behavior:auto}
@@ -282,6 +391,8 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
 <!-- filtro de traço à mão + símbolos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="tremido"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <pattern id="xadrez" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#F27D8E"/><rect width="6" height="12" fill="#C8102E" opacity=".55"/><rect width="12" height="6" fill="#C8102E" opacity=".55"/></pattern>
+  <symbol id="estrela" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></symbol>
   <symbol id="cor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></symbol>
 </svg>
 
@@ -367,9 +478,9 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
   <div class="contador-faixa">
     <section class="contador" aria-live="off">
       <p class="mao">juntos há</p>
-      <p class="dias" id="dias">0</p>
+      <p class="dias" data-t="dias">0</p>
       <p class="mao">dias</p>
-      <p class="relogio"><b id="h">0</b> horas, <b id="m">0</b> minutos e <b id="s">0</b> segundos</p>
+      <p class="relogio"><b data-t="h">0</b> horas, <b data-t="m">0</b> minutos e <b data-t="s">0</b> segundos</p>
       <p class="e-contando">...e contando <svg class="bate" viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg></p>
     </section>
   </div>
@@ -398,15 +509,158 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
       <span class="carimbo">aprovado ♡</span>
     </div>
     <p class="te-amo">agora é oficial. te amo, julinda ♡</p>
+    <button class="btn sim ir-cantinho" id="ir-cantinho">entrar no nosso cantinho →</button>
   </section>
 </main>
+
+<!-- NOSSO CANTINHO: aparece depois que ela aceita, e nas próximas visitas -->
+<section id="cantinho" aria-label="nosso cantinho">
+  <div class="ceu" id="ceu">
+    <div id="enfeites-ceu" aria-hidden="true"></div>
+    <p class="saudacao"><span id="saudacao">oi</span>, julinda
+      <svg class="rabisco" viewBox="0 0 100 100" width="30" aria-hidden="true"><path pathLength="1" d="M50 85C20 62 8 40 22 25 34 13 48 22 50 34 53 20 68 12 79 24 92 40 78 62 50 85" fill="none" stroke="#C8102E" stroke-width="8" stroke-linecap="round" filter="url(#tremido)" style="--d:.6s"/></svg>
+    </p>
+    <div class="galho" aria-hidden="true">
+      <svg class="ramo" viewBox="0 0 400 50" preserveAspectRatio="none">
+        <g filter="url(#tremido)" stroke="#2B1416" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M-10 32C80 20 160 42 240 30S360 24 410 36" fill="none" stroke="#7A4B35" stroke-width="10" stroke-linecap="round"/>
+          <path d="M300 30q18-16 38-14" fill="none" stroke="#7A4B35" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="18" rx="12" ry="6" fill="#A8C49A" transform="rotate(-25 60 18)"/>
+          <ellipse cx="118" cy="42" rx="11" ry="5.5" fill="#A8C49A" transform="rotate(20 118 42)"/>
+          <ellipse cx="340" cy="14" rx="11" ry="5.5" fill="#A8C49A" transform="rotate(-15 340 14)"/>
+          <ellipse cx="372" cy="40" rx="12" ry="6" fill="#A8C49A" transform="rotate(25 372 40)"/>
+        </g>
+      </svg>
+      <div class="corujas" id="corujas-galho">
+        <svg class="pop" viewBox="0 0 24 24"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:-12px;--g:-20deg"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:8px;--g:18deg;animation-delay:1s;color:#F4B6B9"><use href="#cor"/></svg>
+        <svg class="mini" viewBox="0 0 24 24" style="--x:18px;--g:25deg;animation-delay:2s;color:#E8475F"><use href="#cor"/></svg>
+      </div>
+    </div>
+    <h2 class="titulo">nosso cantinho</h2>
+  </div>
+
+  <div class="ingresso">
+    <p class="topo">ingresso vitalício · julinda + murillo</p>
+    <p class="mao">juntos há</p>
+    <p class="n" data-t="dias">0</p>
+    <p class="mao">dias</p>
+    <p class="peq"><span data-t="h">0</span>h <span data-t="m">0</span>min <span data-t="s">0</span>s ...e contando</p>
+    <p class="mes" id="mes"></p>
+  </div>
+
+  <div class="bloco" style="rotate:-.8deg">
+    <h3 class="sub">nossas fotinhas</h3>
+    <p class="dica-peq">arrasta pro lado · toca na foto pra virar</p>
+    <ul class="varal" id="varal">
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: os cachorrinhos">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-cachorrinhos.webp" alt="nós dois com filtro de cachorrinho rosa" loading="lazy" width="720" height="1280"><span class="leg">os cachorrinhos</span></span>
+                <span class="verso"><span>o dia que a gente virou cachorrinho e vc ficou a coisa mais fofa do mundo (com focinho e tudo)</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: o beijinho roubado">
+              <span class="giro">
+                <span class="frente"><video src="assets/beijinho.mp4" poster="assets/beijinho-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="vídeo do beijinho"></video><span class="leg">o beijinho roubado</span></span>
+                <span class="verso"><span>flagra oficial do beijinho roubado. roubaria de novo 1000x</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: estilosos no frio">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-cachecol.webp" alt="nós dois com filtro de cachecol xadrez e óculos" loading="lazy" width="720" height="1280"><span class="leg">estilosos no frio</span></span>
+                <span class="verso"><span>estilosos até no frio, admite kkkk</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: a dupla perigosa">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-balaclava.webp" alt="nós dois com filtro de balaclava no parque" loading="lazy" width="720" height="1280"><span class="leg">a dupla perigosa</span></span>
+                <span class="verso"><span>a dupla mais perigosa do brasil (perigosa de fofa)</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+    </ul>
+    <div class="nav-varal">
+      <button class="seta" id="ant" aria-label="foto anterior">←</button>
+      <div class="pontos" id="pontos"></div>
+      <button class="seta" id="prox" aria-label="próxima foto">→</button>
+    </div>
+  </div>
+
+  <div class="bloco" style="rotate:.7deg">
+    <h3 class="sub">potinho de bilhetinhos</h3>
+    <p class="dica-peq">pega um quando sentir saudade</p>
+    <button class="pote" id="pote" aria-label="pegar um bilhetinho">
+      <svg viewBox="0 0 140 170" aria-hidden="true">
+        <g filter="url(#tremido)" stroke="#2B1416" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M36 40C14 48 14 70 14 90v50c0 16 12 22 26 22h60c14 0 26-6 26-22V90c0-20 0-42-22-50z" fill="#EAF2F8"/>
+          <g stroke-width="2">
+            <rect x="24" y="128" width="26" height="16" rx="2" fill="#F4B6B9" transform="rotate(-12 37 136)"/>
+            <rect x="52" y="134" width="26" height="16" rx="2" fill="#FFD27A" transform="rotate(8 65 142)"/>
+            <rect x="82" y="126" width="26" height="16" rx="2" fill="#CFE0EF" transform="rotate(-6 95 134)"/>
+            <rect x="96" y="140" width="22" height="15" rx="2" fill="#E8475F" transform="rotate(14 107 147)"/>
+            <rect x="34" y="108" width="24" height="15" rx="2" fill="#FFFCF7" transform="rotate(20 46 115)"/>
+            <rect x="66" y="112" width="26" height="16" rx="2" fill="#F4B6B9" transform="rotate(-18 79 120)"/>
+            <rect x="90" y="104" width="22" height="15" rx="2" fill="#FFD27A" transform="rotate(10 101 111)"/>
+            <rect x="22" y="144" width="22" height="14" rx="2" fill="#FFFCF7" transform="rotate(4 33 151)"/>
+          </g>
+          <path d="M26 74q-5 30 0 62" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+          <rect x="40" y="76" width="60" height="24" rx="4" fill="#FFFCF7" stroke-width="2.2" transform="rotate(-3 70 88)"/>
+          <rect x="34" y="26" width="72" height="16" rx="3" fill="#FFFCF7"/>
+          <rect x="28" y="8" width="84" height="22" rx="6" fill="url(#xadrez)"/>
+          <path d="M70 30c-10-10-22-6-18 2s18-2 18-2zm0 0c10-10 22-6 18 2s-18-2-18-2z" fill="#C8102E" stroke-width="2.2"/>
+        </g>
+        <text x="70" y="93" text-anchor="middle" font-family="Caveat, cursive" font-size="17" fill="#7A0A1E" transform="rotate(-3 70 88)">p/ julinda ♡</text>
+      </svg>
+    </button>
+    <p class="bilhete" id="bilhete" hidden aria-live="polite"></p>
+  </div>
+
+  <div class="bloco" style="rotate:-.5deg">
+    <div class="corujas corujas-beijo" id="corujas-beijo" aria-hidden="true">
+      <svg class="pop" viewBox="0 0 24 24"><use href="#cor"/></svg>
+    </div>
+    <button class="btn-beijo" id="btn-beijo">mandar beijinho pro murillo 😚</button>
+    <p class="beijos" id="beijos" aria-live="polite"></p>
+    <p class="dica-peq">(ele sente daqui, juro)</p>
+  </div>
+
+  <footer class="rodape-c">
+    <p>feito com muito amor pelo <b>murillo</b> ♡</p>
+    <button id="reler">reler a cartinha ↺</button>
+  </footer>
+</section>
 
 <audio id="audio" src="assets/faded.mp3" loop preload="auto"></audio>
 
 <script>
 const $ = s => document.querySelector(s);
+history.scrollRestoration = 'manual';
+const guarda = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const INICIO = new Date('2026-11-07T00:00:00-03:00');
+const INICIO = new Date('2026-11-08T21:16:00-03:00');
 
 // corujinhas: ela (rosinha, cabelão e lacinho) e ele (franjinha bagunçada)
 function coruja(tipo){
@@ -522,11 +776,9 @@ document.querySelectorAll('.polaroid').forEach(p => p.addEventListener('click', 
 
 // contador
 function tick(){
-  let d = Math.max(0, Math.floor((Date.now() - INICIO) / 1000));
-  $('#dias').textContent = Math.floor(d / 86400); d %= 86400;
-  $('#h').textContent = Math.floor(d / 3600); d %= 3600;
-  $('#m').textContent = Math.floor(d / 60);
-  $('#s').textContent = d % 60;
+  const t = Math.max(0, Math.floor((Date.now() - INICIO) / 1000));
+  const v = {dias: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60};
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = v[el.dataset.t]);
 }
 tick(); setInterval(tick, 1000);
 
@@ -569,6 +821,7 @@ sim.addEventListener('click', aceitar);
 function aceitar(){
   if (document.body.classList.contains('aceitou')) return;
   document.body.classList.add('aceitou');
+  guarda.set('aceitou', '1');
   clearTimeout(tristeT);
   mascotes.classList.remove('triste');
   mascotes.classList.add('beijo');
@@ -630,6 +883,123 @@ function chuva(){
   }
   document.body.append(c);
   setTimeout(() => c.remove(), 7000);
+}
+// ===================== nosso cantinho =====================
+// shortcut: guarda só neste aparelho (localStorage), sem servidor; se o navegador bloquear, ela só não pula direto pro cantinho
+function sol(){
+  let raios = '';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; raios += `<path d="M${50 + Math.cos(a) * 32} ${50 + Math.sin(a) * 32}L${50 + Math.cos(a) * 44} ${50 + Math.sin(a) * 44}"/>`; }
+  return `<svg class="astro" viewBox="0 0 100 100"><g filter="url(#tremido)" stroke="#2B1416" stroke-width="3" stroke-linecap="round">
+    <g class="raios" stroke="#F3A65A" stroke-width="5">${raios}</g>
+    <circle cx="50" cy="50" r="24" fill="#FFD27A"/>
+    <path d="M40 48q3-4 6 0M54 48q3-4 6 0M45 57q5 4 10 0" fill="none" stroke-width="2.4"/>
+    <ellipse cx="37" cy="56" rx="4" ry="2.5" fill="#F4B6B9" stroke="none"/><ellipse cx="63" cy="56" rx="4" ry="2.5" fill="#F4B6B9" stroke="none"/></g></svg>`;
+}
+function lua(){
+  return `<svg class="astro" viewBox="0 0 100 100"><g filter="url(#tremido)" stroke="#2B1416" stroke-width="3" stroke-linecap="round">
+    <path d="M60 12A38 38 0 1 0 90 70 30 30 0 1 1 60 12z" fill="#FFF1C9"/>
+    <path d="M30 52q4 4 8 0M30 64q5 4 10 0" fill="none" stroke-width="2.4"/>
+    <ellipse cx="26" cy="60" rx="4" ry="2.4" fill="#F4B6B9" stroke="none"/></g></svg>`;
+}
+const NUVEM = '<svg viewBox="0 0 90 50"><path filter="url(#tremido)" d="M16 42a12 12 0 0 1 4-22 16 16 0 0 1 28-8 13 13 0 0 1 22 8 11 11 0 0 1 4 22z" fill="#fff" stroke="#2B1416" stroke-width="2.5"/></svg>';
+const hora = new Date().getHours(), noite = hora < 6 || hora >= 18;
+$('#saudacao').textContent = hora < 5 ? 'ainda acordada' : hora < 12 ? 'bom dia' : hora < 18 ? 'boa tarde' : 'boa noite';
+$('#ceu').classList.toggle('noite', noite);
+$('#enfeites-ceu').innerHTML = noite
+  ? lua() + Array.from({length: 12}, (_, i) => `<svg class="estrela" viewBox="0 0 24 24" style="left:${8 + Math.random() * 86}%;top:${6 + Math.random() * 40}%;width:${6 + Math.random() * 9}px;animation-delay:${-i * .37}s"><use href="#estrela"/></svg>`).join('')
+  : sol() + `<span class="nuvem" style="top:22%;animation-duration:26s;animation-delay:-6s">${NUVEM}</span><span class="nuvem" style="top:4%;width:54px;animation-duration:34s;animation-delay:-20s">${NUVEM}</span>`;
+$('#corujas-galho').insertAdjacentHTML('beforeend', coruja('ela') + coruja('ele'));
+$('#corujas-beijo').insertAdjacentHTML('beforeend', coruja('ela') + coruja('ele'));
+
+// próximo mêsversário: todo dia 8 (horário de Brasília)
+function mesversario(agora){
+  const b = new Date(agora - 3 * 3600e3); // campos UTC = relógio de Brasília
+  const y = b.getUTCFullYear(), m = b.getUTCMonth(), d = b.getUTCDate();
+  const meses = mes => (y - 2026) * 12 + mes - 10;
+  const plural = n => n === 1 ? '1 mês' : n + ' meses';
+  if (d === 8) return `hoje é nosso mêsversário de ${plural(meses(m))}!! ♡`;
+  const alvo = d < 8 ? m : m + 1, faltam = Math.round((Date.UTC(y, alvo, 8) - Date.UTC(y, m, d)) / 864e5);
+  return `${faltam === 1 ? 'falta 1 dia' : `faltam ${faltam} dias`} pro mêsversário de ${plural(meses(alvo))} ♡`;
+}
+console.assert(mesversario(Date.UTC(2026, 11, 9, 15)) === 'faltam 30 dias pro mêsversário de 2 meses ♡', 'mêsversário dez');
+console.assert(mesversario(Date.UTC(2027, 0, 8, 15)) === 'hoje é nosso mêsversário de 2 meses!! ♡', 'mêsversário dia 8');
+console.assert(mesversario(Date.UTC(2027, 10, 7, 15)) === 'falta 1 dia pro mêsversário de 12 meses ♡', 'mêsversário 1 ano');
+$('#mes').textContent = mesversario(Date.now());
+$('#mes').classList.toggle('hoje', $('#mes').textContent.startsWith('hoje'));
+
+// varal de fotinhas
+const varal = $('#varal'), fotos = [...varal.children], pontosEl = $('#pontos');
+let atual = -1;
+fotos.forEach((li, i) => {
+  li.style.setProperty('--i', i);
+  li.querySelector('.cartao').addEventListener('click', () => i === atual ? li.classList.toggle('virada') : irPara(i));
+  pontosEl.insertAdjacentHTML('beforeend', `<button aria-label="foto ${i + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg></button>`);
+});
+const pontos = [...pontosEl.children];
+pontos.forEach((b, i) => b.addEventListener('click', () => irPara(i)));
+$('#ant').addEventListener('click', () => irPara(atual - 1));
+$('#prox').addEventListener('click', () => irPara(atual + 1));
+function irPara(i){
+  const li = fotos[(i + fotos.length) % fotos.length];
+  varal.scrollTo({left: li.offsetLeft - (varal.clientWidth - li.offsetWidth) / 2, behavior: reduzido ? 'auto' : 'smooth'});
+}
+function marcar(){ // a foto mais perto do meio vira a "ativa"
+  const meio = varal.scrollLeft + varal.clientWidth / 2;
+  const dist = li => Math.abs(li.offsetLeft + li.offsetWidth / 2 - meio);
+  const i = fotos.reduce((b, li, k) => dist(li) < dist(fotos[b]) ? k : b, 0);
+  if (i === atual) return;
+  atual = i;
+  fotos.forEach((li, k) => { li.classList.toggle('ativa', k === i); if (k !== i) li.classList.remove('virada'); });
+  pontos.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+}
+varal.addEventListener('scroll', () => requestAnimationFrame(marcar), {passive: true});
+
+// potinho de bilhetinhos
+const bilhetes = [
+  'lembrete do dia: vc é linda demais', 'o murillo tá pensando em vc agora (fato comprovado)', 'vale um abraço bem apertado. não expira',
+  'vale um beijinho. pode cobrar', 'bebe água, lindinha 💧', 'vc é a pessoa mais engraçada que eu conheço kkkk',
+  'se o dia tiver ruim, lembra que alguém aqui acha vc incrível', 'teu sorriso é meu favorito, só isso', 'vc é mt cuti, nem adianta negar',
+  'julinda + murillo = ♡', 'vale um rolê com o murillo, é só chamar', 'obrigado por existir, fofis',
+];
+let ultimo = -1;
+$('#pote').addEventListener('click', () => {
+  const pote = $('#pote'), b = $('#bilhete');
+  let i; do i = Math.random() * bilhetes.length | 0; while (i === ultimo);
+  ultimo = i;
+  pote.classList.remove('chacoalha'); b.classList.remove('abre'); void pote.offsetWidth;
+  pote.classList.add('chacoalha');
+  b.hidden = false; b.textContent = bilhetes[i]; b.classList.add('abre');
+});
+
+// beijinhos
+let beijos = +guarda.get('beijos') || 0;
+const mostraBeijos = () => $('#beijos').textContent = beijos ? `beijinhos mandados: ${beijos}` : 'nenhum beijinho ainda... manda um!';
+mostraBeijos();
+$('#btn-beijo').addEventListener('click', e => {
+  guarda.set('beijos', ++beijos); mostraBeijos();
+  document.querySelectorAll('.corujas').forEach(c => {
+    c.classList.remove('beijo'); void c.offsetWidth; c.classList.add('beijo');
+    clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('beijo'), 1500);
+  });
+  if (!reduzido) estouro(e.currentTarget.getBoundingClientRect());
+  if (navigator.vibrate) navigator.vibrate(25);
+});
+
+// entrar / voltar
+function entrarCantinho(){
+  guarda.set('aceitou', '1');
+  document.body.classList.add('no-cantinho');
+  window.scrollTo(0, 0);
+  $('#ceu .rabisco').classList.add('visivel');
+  atual = -1; marcar();
+  document.querySelectorAll('#cantinho video').forEach(v => v.play().catch(() => {}));
+}
+$('#ir-cantinho').addEventListener('click', () => { if (!reduzido) chuva(); entrarCantinho(); });
+$('#reler').addEventListener('click', () => { guarda.set('reler', '1'); location.reload(); });
+if (guarda.get('reler')) guarda.set('reler', '');
+else if (guarda.get('aceitou')) {
+  btnMusica.setAttribute('aria-pressed', 'false'); btnMusica.setAttribute('aria-label', 'tocar música');
+  entrarCantinho();
 }
 </script>
 </body>

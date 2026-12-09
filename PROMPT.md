@@ -6,7 +6,7 @@
 
 ## 0. Contexto
 
-Crie uma **cartinha digital de amor**, de página única, que um garoto vai mandar por link (hospedada na Vercel) para a namorada, **Julia** (apelido: **julinda**). Eles namoram desde **07/11/2026**. Não é uma data especial: é uma cartinha **"só por mandar"**, aleatória, do tipo "lembrei de você e quis te fazer sorrir". O tom é **adolescente, leve, fofo e engraçadinho**, nunca formal nem meloso demais.
+Crie uma **cartinha digital de amor**, de página única, que um garoto vai mandar por link (hospedada na Vercel) para a namorada, **Julia** (apelido: **julinda**). Eles namoram desde **08/11/2026 às 21:16**. Não é uma data especial: é uma cartinha **"só por mandar"**, aleatória, do tipo "lembrei de você e quis te fazer sorrir". O tom é **adolescente, leve, fofo e engraçadinho**, nunca formal nem meloso demais.
 
 Ela vai abrir **no celular**, provavelmente pelo WhatsApp ou Instagram (navegador embutido). Então tudo é **mobile-first** e tem que funcionar em uma tela de 360×640 ou mais, com uma mão, sem zoom.
 
@@ -113,7 +113,7 @@ O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e res
 - Fundo vermelho cereja com textura, texto creme: um **"bilhete" vermelho** rasgado nas bordas de cima e de baixo
 - "juntos há" (Caveat) / **número gigante de dias** (Fraunces itálico) / "dias" (Caveat)
 - Embaixo, menor: "**X** horas, **Y** minutos e **Z** segundos..." atualizando a cada segundo, e depois "**...e contando** ♡" escrito à mão
-- Cálculo ao vivo desde `2026-11-07T00:00:00-03:00` (horário de Brasília), **sempre correto** em qualquer dia em que ela abrir
+- Cálculo ao vivo desde `2026-11-08T21:16:00-03:00` (horário de Brasília), **sempre correto** em qualquer dia em que ela abrir
 - Um coração rabiscado batendo (`scale` 1 → 1.12, ritmo de batimento: duas batidas e uma pausa)
 
 ### Cena 5: A pergunta
@@ -170,7 +170,102 @@ Duas **corujinhas MUITO fofas** em SVG inline, com traço manuscrito irregular (
 - [ ] Tocar no selo abre o envelope e a música começa
 - [ ] O texto da carta "se escreve" ao rolar
 - [ ] As 4 polaroids aparecem e o vídeo roda em loop sem som
-- [ ] O contador mostra os dias corretos desde 07/11/2026 e os segundos andam
+- [ ] O contador mostra os dias corretos desde 08/11/2026 21:16 e os segundos andam
 - [ ] O "não" foge, muda de texto, encolhe e vira "sim" no fim
 - [ ] O "sim" mostra chuva de corações, o beijinho dos mascotes, o certificado e o carimbo
 - [ ] Nada parece template: papel, tinta vermelha, rabiscos e coisas tortinhas
+
+---
+
+# Parte 2 — "nosso cantinho" 🏡♡
+
+## 0. A ideia
+
+Depois que a julinda aceita ser a **babyzinha pra sempre**, a cartinha deixa de ser só uma carta e vira **um lugarzinho de vocês dois**: o **"nosso cantinho"**. É uma página que ela pode abrir **a qualquer hora**, no ônibus, antes de dormir ou num dia ruim, pra rever as fotinhas, ver há quanto tempo vocês namoram, pegar um bilhetinho e mandar um beijinho.
+
+Tem que parecer um **quartinho aconchegante de papel**, como um diário ou um scrapbook vivo. A sensação é de *"que fofo, ele fez isso pra mim"*, e não a de um app ou de um template.
+
+## 1. Como se chega lá
+- No final, embaixo do certificado carimbado, aparece um botão em formato de recorte de papel: **"entrar no nosso cantinho →"**, com uma corujinha pequena ao lado.
+- Ao tocar, uma cortina de corações cobre a tela e o cantinho aparece no lugar da carta, já no topo da página.
+- **Ela não precisa aceitar de novo**: o site lembra (via `localStorage`) que ela já aceitou. Da próxima vez que ela abrir o link, cai **direto no cantinho**. *(Se o murillo testar no celular dele, o celular dele também vai lembrar.)*
+- No rodapé do cantinho fica o link **"reler a cartinha ↺"**, que volta ao envelope fechado pra ela reviver tudo desde o começo.
+
+## 2. Direção de arte do cantinho
+- **Mesma paleta** da carta (creme, cereja, vinho, rosado), com o mesmo grão de papel e a mesma letra à mão (Caveat) e serifa itálica (Fraunces).
+- **Fundo de toalha de piquenique xadrez rosinha** (gingham) bem suave, ligando com a foto do cachecol xadrez. É feito com dois `repeating-linear-gradient` cruzados, sem imagem.
+- Cada bloco é um **recorte de papel** levemente torto, com fita washi, sombra curta e quente e bordas irregulares.
+- Muito movimento **sutil**: tudo balança, respira, pisca e flutua, mas nada pisca rápido nem cansa.
+- Tudo é mobile-first, pensado pro polegar.
+
+## 3. As cenas do cantinho
+
+### 3.1 O céu e o galhinho (topo)
+- Um **céu de papel recortado** que muda com o horário em que ela abre:
+  - **dia (6h–18h)**: sol rabiscado com raios que giram devagar e nuvenzinhas de papel
+  - **noite (18h–6h)**: lua crescente e estrelinhas que piscam em tempos diferentes
+- Uma saudação manuscrita que muda com a hora: **"bom dia, julinda" / "boa tarde, julinda" / "boa noite, julinda"**, com um coraçãozinho rabiscado que se desenha sozinho.
+- As **duas corujinhas sentadas juntinhas num galho** (SVG desenhado à mão, com folhinhas). Ela inclina a cabeça no ombro dele e as duas soltam coraçõezinhos que sobem.
+- Embaixo vem o título **"nosso cantinho"** em Fraunces itálico.
+
+### 3.2 O bilhete do tempo (contador)
+- Um cartão em formato de **ingresso de cinema** (recortes semicirculares nas laterais, picote pontilhado) com:
+  - **"juntos há 31 dias"**, com o número grande ao vivo, contando desde **08/11/2026 às 21:16**
+  - linha pequena com horas, minutos e segundos
+  - **"faltam N dias pro nosso mêsversário ♡"**: calcula o próximo dia 8 às 21:16. No próprio dia 8 aparece **"hoje é nosso mêsversário!!"** com corações piscando
+
+### 3.3 O varal de fotinhas (carrossel)
+O destaque do cantinho:
+- Um **varal de barbante** atravessa a tela em curvinhas (cada foto "pesa" o barbante, formando ondinhas), com **pregadores de madeira** desenhados em CSS segurando cada polaroid.
+- Tem **luzinhas de varal**: bolinhas quentes que piscam devagar ao longo do barbante.
+- O carrossel é de **arrastar pro lado** (`scroll-snap`, nativo e suave no celular). A foto do meio fica reta, um pouco maior e iluminada; as dos lados ficam tortinhas, menores e balançando com o vento (cada uma num ritmo).
+- **Ao tocar numa foto, a polaroid vira** (flip 3D) e mostra **o verso**: papel de caderno com um bilhetinho manuscrito sobre aquela foto, com data rabiscada e um coraçãozinho.
+- Embaixo ficam **bolinhas em formato de coração** (a do meio cheia, as outras vazadas) e duas **setinhas rabiscadas** pra quem não arrasta.
+- Fotos e versos:
+  1. cachorrinhos → "o dia que a gente virou cachorrinho e vc ficou a coisa mais fofa do mundo (com focinho e tudo)"
+  2. vídeo do beijinho (em loop) → "flagra oficial do beijinho roubado. roubaria de novo 1000x"
+  3. cachecol → "estilosos até no frio, admite kkkk"
+  4. balaclava → "a dupla mais perigosa do brasil (perigosa de fofa)"
+
+### 3.4 O potinho de bilhetinhos
+- Um **potinho de vidro** em SVG com tampinha de pano xadrez vermelho e lacinho, cheio de **papeizinhos dobrados coloridos**.
+- Legenda: *"pega um bilhetinho quando sentir saudade"*.
+- **Ao tocar**: o pote dá uma chacoalhada, um papelzinho voa pra fora e abre em um **cartãozinho** com uma mensagem sorteada, sem repetir a anterior. Exemplos:
+  - "lembrete do dia: vc é linda demais"
+  - "o murillo tá pensando em vc agora (fato comprovado)"
+  - "vale um abraço bem apertado. não expira"
+  - "vale um beijinho. pode cobrar"
+  - "bebe água, lindinha 💧"
+  - "vc é a pessoa mais engraçada que eu conheço kkkk"
+  - "se o dia tiver ruim, lembra que alguém aqui acha vc incrível"
+  - "teu sorriso é meu favorito, só isso"
+  - "vc é mt cuti, nem adianta negar"
+  - "julinda + murillo = ♡"
+  - "vale um rolê com o murillo, é só chamar"
+  - "obrigado por existir, fofis"
+
+### 3.5 Mandar beijinho
+- Um botão grande e redondo, de **recorte de papel com coração**: **"mandar beijinho pro murillo 😚"**.
+- Ao tocar: as **corujinhas do galho dão um beijinho de bico**, explodem coraçõezinhos do botão e o contador sobe: **"beijinhos mandados: 12"**, salvo no aparelho dela.
+- Legenda pequena: *"(ele sente daqui, juro)"*.
+
+### 3.6 Rodapé
+- "feito com muito amor pelo **murillo** ♡" e o link **"reler a cartinha ↺"**.
+- O botão do disquinho de música continua no canto. No cantinho a música **não toca sozinha** quando ela volta (o navegador não deixa); ela toca no disquinho quando quiser.
+
+## 4. Técnico
+- Continua sendo **um único `index.html`**, sem libs. O cantinho é uma `<section id="cantinho">` escondida até ela aceitar ou voltar.
+- O `localStorage` fica protegido com `try/catch` (navegador de rede social às vezes bloqueia). Se falhar, ela só não pula direto pro cantinho.
+- O carrossel usa **scroll nativo** (`scroll-snap-type: x mandatory`) e um IntersectionObserver para marcar a foto do meio. Nada de lib de carrossel.
+- `prefers-reduced-motion` continua desligando os balanços e flutuações.
+- Áreas de toque de no mínimo 44px, `alt` nas fotos e `aria-label` nos botões de ícone.
+
+## 5. Checklist de aceite da parte 2
+- [ ] O contador conta desde 08/11/2026 21:16 (hoje, 09/12, dá 31 dias)
+- [ ] Depois do "sim", o botão "entrar no nosso cantinho" leva pro cantinho
+- [ ] Recarregando a página, ela cai direto no cantinho
+- [ ] O varal arrasta, centraliza a foto e a foto vira ao tocar
+- [ ] O potinho sorteia bilhetinhos sem repetir o anterior
+- [ ] O beijinho anima as corujinhas e o contador fica salvo
+- [ ] O céu muda entre dia e noite
+- [ ] "reler a cartinha" volta pro envelope
