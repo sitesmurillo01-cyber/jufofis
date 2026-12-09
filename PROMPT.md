@@ -96,7 +96,7 @@ O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e res
 > enfim, era só isso msm. te amo mt, lindinha. vc é mt cuti 🥺
 >
 > bjss,
-> seu namorado ♡
+> murillo ♡
 
 ### Cena 3: Nosso álbum (polaroids)
 - Título: "*nosso álbum oficial*" com uma setinha rabiscada
@@ -124,7 +124,7 @@ O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e res
   - **"não"**: creme com borda tinta
 - **A brincadeira do "não"**:
   1. Ao tocar (ou chegar perto, no desktop), o "não" **foge** para uma posição aleatória dentro da área da pergunta, sem sair da tela
-  2. A cada fuga, o texto do "não" muda: "não" → "tem certeza?" → "pensa bem, julinda" → "erro 404: opção não encontrada" → "os cachorrinhos vão chorar 🥺" → "tá bom, vira sim então"
+  2. A cada fuga, o texto do "não" muda: "não" → "tem certeza?" → "pensa bem, julinda" → "erro 404: opção não encontrada" → "as corujinhas vão chorar 🥺" → "tá bom, vira sim então"
   3. A cada fuga, o "não" **encolhe** e o "sim" **cresce** um pouco
   4. Na última fuga, o "não" **vira um segundo "sim ♡"**
   5. Um dos mascotes faz carinha triste (as orelhas abaixam) a cada "não" e volta a ficar feliz no "sim"
@@ -132,7 +132,7 @@ O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e res
 ### Cena 6: O "sim" (a recompensa)
 Ao tocar em "sim":
 1. **Chuva de coraçõezinhos** em SVG (variações de vermelho e rosado, tamanhos e rotações diferentes) caindo por ~4s. São 40 corações, sem lib externa
-2. Os **dois mascotes correm um até o outro** e dão um **beijinho de focinho**, e um coração "pop" aparece entre eles (é a homenagem ao vídeo do beijinho)
+2. As **duas corujinhas se aproximam** e dão um **beijinho de bico**, e um coração "pop" aparece entre eles (é a homenagem ao vídeo do beijinho)
 3. Aparece o **"certificado oficial de babyzinha"**: um papel creme com borda vermelha ondulada, título em Fraunces, e o texto:
    > certifico, para os devidos fins, que **julia (julinda)** é oficialmente minha **babyzinha pra sempre**.
    > emitido em: [data de hoje] · válido até: **nunca expira**
@@ -140,14 +140,16 @@ Ao tocar em "sim":
 5. Vibração curta no celular (`navigator.vibrate([30,40,30])`, se disponível)
 6. Linha final: "*agora é oficial. te amo, julinda* ♡"
 
-## 4. Mascotes originais: "os cachorrinhos"
+## 4. Mascotes originais: "as corujinhas"
 
-Inspirados no filtro da primeira foto (orelhas e focinho rosas). Dois **cachorrinhos redondinhos** em SVG inline, com traço manuscrito irregular:
-- Cabeça oval creme, **orelhas caídas rosadas**, olhinhos de pontinho, **bochechas rosadas**, focinho marrom-vinho em forma de coração, corpinho pequeno
-- **Ela**: uma mecha de cabelo comprido escuro (é o cabelo que ele ama) e um lacinho vermelho
-- **Ele**: uma franjinha bagunçada (como o cabelo dele)
-- Animações: piscar a cada ~4s (`scaleY` nos olhos), balançar o rabinho, e orelhas que abaixam quando ficam tristes
-- São usados no envelope (espiando), na pergunta (sentados) e no final (beijinho)
+Duas **corujinhas MUITO fofas** em SVG inline, com traço manuscrito irregular (filtro `feTurbulence`):
+- Corpo redondinho em forma de ovo, barriguinha creme com peninhas em "u", **olhões brilhantes** (dois reflexos), biquinho laranja, bochechas rosadas, tufinhos de orelha, asinhas e pezinhos
+- **Ela (julinda)**: rosinha, com cabelão escuro comprido e lacinho vermelho
+- **Ele (murillo)**: cor de café com leite e franjinha bagunçada
+- Animações: quicar de leve, piscar, bater as asinhas e mexer os tufinhos. Quando ficam tristes, os tufos abaixam, as pupilas olham pra baixo e cai uma lagrimazinha
+- Aparecem no envelope, na pergunta (soltando coraçõezinhos) e no final (beijinho de bico)
+
+**Mais corações**: corações flutuando no fundo da página inteira, uma explosão de corações quando o selo abre, um coraçãozinho em cada toque na tela e os coraçõezinhos da intro balançando.
 
 ## 5. Requisitos técnicos
 
