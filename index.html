@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>uma cartinha pra julinda 💌</title>
+<meta name="description" content="abre com carinho ♡">
+<meta property="og:title" content="uma cartinha pra julinda 💌">
+<meta property="og:description" content="abre com carinho ♡">
+<meta property="og:image" content="/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23C8102E' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#FFF6EC; --papel-2:#F6E6D6; --cereja:#C8102E; --vinho:#7A0A1E;
+  --rosado:#F4B6B9; --blush:#FBDADB; --tinta:#2B1416;
+  --mao:"Caveat",cursive; --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--papel); color:var(--tinta); font-family:var(--mao);
+  min-height:100dvh; -webkit-tap-highlight-color:transparent;
+}
+/* grão de papel */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.08; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .15 0 0 0 0 .1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+
+/* ---------- rabiscos que se desenham ---------- */
+.rabisco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease-out var(--d,0s)}
+.visivel .rabisco path,.rabisco.visivel path{stroke-dashoffset:0}
+
+/* ---------- cena 1: envelope ---------- */
+.intro{
+  min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:28px; padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  position:relative; text-align:center;
+}
+.intro h1{font-size:clamp(40px,11vw,56px); font-weight:700; line-height:1; color:var(--vinho); transform:rotate(-2deg); position:relative}
+.intro h1 .rabisco{position:absolute; width:42px; right:-38px; top:-18px; transform:rotate(14deg)}
+.coracoes-fundo svg{position:absolute; opacity:.22; color:var(--cereja)}
+
+.envelope{position:relative; width:min(78vw,330px); aspect-ratio:1.5; perspective:900px; margin-top:20px}
+.env-fundo{position:absolute; inset:0; background:#9E0C24; border-radius:6px}
+.env-carta{
+  position:absolute; left:6%; right:6%; top:6%; height:88%; z-index:1;
+  background:var(--papel) repeating-linear-gradient(transparent 0 17px,#d9e6f1 17px 18px);
+  border-radius:3px; padding:14px 12px; text-align:left; font-size:22px; color:var(--cereja);
+  transition:transform .9s cubic-bezier(.34,1.3,.64,1) .55s;
+}
+.env-frente{position:absolute; inset:0; z-index:2; pointer-events:none; filter:drop-shadow(0 6px 10px rgba(122,10,30,.25))}
+.env-frente::before,.env-frente::after{content:""; position:absolute; inset:0; border-radius:6px}
+.env-frente::before{background:var(--cereja); clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-frente::after{background:#B30E29; clip-path:polygon(0 100%,50% 52%,100% 100%)}
+.env-aba{
+  position:absolute; left:0; right:0; top:0; height:60%; z-index:3; background:#D82640;
+  clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; border-radius:6px 6px 0 0;
+  transition:transform .6s ease-in-out .15s, z-index 0s .45s;
+}
+.selo{
+  position:absolute; left:50%; top:60%; z-index:4; width:74px; height:74px; translate:-50% -50%;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), opacity .3s .2s;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));
+}
+.selo:focus-visible{outline:3px dashed var(--tinta); outline-offset:6px; border-radius:50%}
+.selo svg{width:100%; height:100%; animation:respira 2.4s ease-in-out infinite}
+.dica{font-size:24px; color:var(--vinho); animation:respira 2.4s ease-in-out infinite}
+.envelope .cachorro{position:absolute; width:84px; bottom:-26px; z-index:5}
+.envelope .cachorro.ela{left:-34px; rotate:-12deg}
+.envelope .cachorro.ele{right:-34px; rotate:12deg}
+.abrindo .selo{transform:scale(1.4) rotate(-20deg); opacity:0; pointer-events:none}
+.abrindo .env-aba{transform:rotateX(180deg); z-index:0}
+.abrindo .env-carta{transform:translateY(-52%)}
+.abrindo .dica,.abrindo h1{opacity:0; transition:opacity .4s}
+@keyframes respira{50%{transform:scale(1.06)}}
+
+/* ---------- conteúdo ---------- */
+.conteudo{display:none; overflow-x:clip}
+.intro{overflow-x:clip}
+.aberta .conteudo{display:block}
+section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
+.titulo{font-family:var(--serif); font-style:italic; font-weight:700; font-size:clamp(30px,8.5vw,40px); color:var(--vinho); line-height:1.1; text-align:center}
+
+/* cena 2: a carta */
+.folha{
+  position:relative; padding:44px 22px 70px 52px; rotate:-1deg;
+  background:
+    linear-gradient(90deg,transparent 38px,#E7727F 38px 40px,transparent 40px),
+    repeating-linear-gradient(transparent 0 33px,#CFE0EF 33px 34px) 0 26px,
+    #FFFDF8;
+  clip-path:polygon(0 0,100% 0,100% 97%,96% 99%,91% 97.4%,86% 99.6%,80% 97.6%,74% 99.2%,68% 97.2%,61% 99.5%,55% 97.5%,49% 99.3%,43% 97.3%,37% 99.6%,31% 97.7%,25% 99.1%,19% 97.4%,13% 99.5%,7% 97.6%,0 99.2%);
+  font-size:clamp(21px,5.6vw,24px); line-height:34px;
+}
+#carta{filter:drop-shadow(0 8px 12px rgba(122,10,30,.22))}
+.fita{position:absolute; width:120px; height:30px; top:44px; left:50%; translate:-50%; rotate:-3deg; z-index:2;
+  background:repeating-linear-gradient(45deg,rgba(200,16,46,.28) 0 8px,rgba(244,182,185,.45) 8px 16px);
+  mask:linear-gradient(90deg,transparent,#000 4px calc(100% - 4px),transparent)}
+.folha .cabeca{display:flex; flex-direction:column-reverse; margin-top:-34px}
+#hoje{align-self:flex-end; line-height:34px}
+.folha .cabeca b{font-size:30px; color:var(--vinho)}
+#hoje{color:#8a6b6b; font-size:19px}
+.folha p{margin-bottom:34px}
+.folha p:last-of-type{margin-bottom:0}
+.folha s{color:#8a6b6b; text-decoration-thickness:2px; text-decoration-color:var(--cereja)}
+.w{opacity:0; filter:blur(3px); display:inline-block; transform:translateY(4px); transition:opacity .35s,filter .35s,transform .35s; transition-delay:var(--d)}
+.escrita .w{opacity:1; filter:none; transform:none}
+.marca{
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='8'><path d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23C8102E' stroke-width='2.2'/></svg>") 0 100%/0% 8px repeat-x;
+  transition:background-size .7s ease-out calc(var(--d) + .3s); padding-bottom:3px;
+}
+.escrita .marca{background-size:24px 8px}
+.margem{position:absolute; color:var(--cereja); font-size:20px; line-height:1.1; text-align:center; pointer-events:none}
+.margem .rabisco{display:block; margin:0 auto}
+.assinatura{text-align:right; color:var(--vinho); font-size:30px; line-height:1.1; margin-top:20px}
+.assinatura small{display:block; font-size:21px; color:var(--tinta)}
+
+/* cena 3: polaroids */
+.album .titulo{margin-bottom:28px; position:relative}
+.album{display:flex; flex-direction:column}
+.polaroid{
+  --r:-4deg; width:min(74vw,290px); background:#FFFCF7; padding:12px 12px 0;
+  box-shadow:0 2px 0 var(--papel-2),0 14px 22px -12px rgba(43,20,22,.45);
+  position:relative; margin-top:10px; align-self:flex-start; rotate:var(--r);
+  opacity:0; transform:scale(1.18) rotate(calc(var(--r) * 2));
+  transition:opacity .5s,transform .7s cubic-bezier(.34,1.56,.64,1);
+}
+.polaroid:nth-child(even){--r:4deg; align-self:flex-end}
+.polaroid:nth-child(3){--r:-2deg}
+.polaroid.visivel{opacity:1; transform:none}
+.polaroid::before{content:""; position:absolute; top:-12px; left:50%; width:92px; height:26px; translate:-50%; rotate:calc(var(--r) * -1.5); z-index:2;
+  background:repeating-linear-gradient(-45deg,rgba(200,16,46,.3) 0 7px,rgba(255,246,236,.6) 7px 14px)}
+.polaroid img,.polaroid video{width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; background:var(--papel-2)}
+.polaroid figcaption{font-size:24px; text-align:center; padding:10px 4px 16px; line-height:1.1}
+.ao-vivo{position:absolute; top:22px; right:20px; z-index:2; background:var(--cereja); color:var(--papel); font-weight:700; font-size:17px; padding:0 9px; rotate:8deg; border-radius:4px 10px 5px 9px}
+.ao-vivo::before{content:"● "; animation:pisca 1.2s steps(2) infinite}
+.mexe{animation:mexe .5s}
+@keyframes mexe{25%{translate:0 0;rotate:calc(var(--r) - 5deg)}50%{rotate:calc(var(--r) + 5deg)}75%{rotate:calc(var(--r) - 2deg)}}
+@keyframes pisca{50%{opacity:0}}
+.sobe{position:absolute; width:22px; color:var(--cereja); pointer-events:none; animation:sobe 1.1s ease-out forwards}
+@keyframes sobe{to{transform:translateY(-90px) scale(1.4); opacity:0}}
+
+/* cena 4: contador */
+.contador-faixa{background:var(--cereja); color:var(--papel); position:relative; margin:40px 0}
+.contador-faixa::before,.contador-faixa::after{
+  content:""; position:absolute; left:0; right:0; height:16px; background:var(--cereja);
+  clip-path:polygon(0 100%,0 40%,4% 70%,9% 20%,14% 60%,19% 30%,25% 75%,31% 25%,37% 55%,43% 15%,49% 65%,55% 30%,61% 70%,67% 20%,73% 60%,79% 35%,85% 70%,91% 25%,96% 60%,100% 30%,100% 100%);
+}
+.contador-faixa::before{top:-15px}
+.contador-faixa::after{bottom:-15px; rotate:180deg}
+.contador{text-align:center; padding:48px 20px}
+.contador .mao{font-size:30px; line-height:1}
+.dias{font-family:var(--serif); font-style:italic; font-weight:700; font-size:clamp(110px,34vw,150px); line-height:.95; letter-spacing:-.03em}
+.relogio{font-size:24px; margin-top:16px; line-height:1.3}
+.relogio b{font-family:var(--serif); font-style:italic; font-size:26px; display:inline-block; min-width:1.3em}
+.e-contando{font-size:32px; margin-top:12px; display:flex; justify-content:center; align-items:center; gap:8px}
+.bate{width:34px; animation:bate 1.3s infinite; color:var(--rosado)}
+@keyframes bate{0%,40%,100%{transform:scale(1)}10%,30%{transform:scale(1.18)}20%{transform:scale(1.04)}}
+
+/* cena 5: pergunta */
+.pergunta{text-align:center; padding-bottom:90px}
+.mascotes{display:flex; justify-content:center; gap:4px; margin-bottom:10px; position:relative}
+.mascotes .cachorro{width:118px; transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.beijo .cachorro.ela{transform:translateX(26px) rotate(12deg)}
+.beijo .cachorro.ele{transform:translateX(-26px) rotate(-12deg)}
+.pop{position:absolute; left:50%; top:24px; width:44px; translate:-50%; color:var(--cereja); opacity:0; transform:scale(0)}
+.beijo .pop{animation:pop .7s .55s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes pop{to{opacity:1; transform:scale(1) translateY(-14px)}}
+.pergunta .titulo em{color:var(--cereja); font-weight:700}
+.botoes{position:relative; height:190px; margin-top:26px; display:flex; justify-content:center; align-items:flex-start; gap:18px}
+.btn{
+  min-height:52px; min-width:110px; padding:6px 22px; font-size:28px; font-weight:700;
+  border:2.5px solid var(--tinta); border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow:3px 4px 0 var(--tinta); transition:transform .25s cubic-bezier(.34,1.56,.64,1),left .3s,top .3s;
+}
+.btn:active{box-shadow:1px 1px 0 var(--tinta)}
+.btn:focus-visible{outline:3px dashed var(--cereja); outline-offset:4px}
+.sim{background:var(--cereja); color:var(--papel); rotate:-2deg}
+.nao{background:var(--papel); rotate:3deg; white-space:nowrap}
+.nao.fugindo{position:absolute}
+
+/* cachorrinhos */
+.cachorro .olhos{transform-box:fill-box; transform-origin:center; animation:piscar 4.2s infinite}
+.cachorro.ele .olhos{animation-delay:1.3s}
+.cachorro .rabo{transform-box:fill-box; transform-origin:0 100%; animation:rabo .5s ease-in-out infinite alternate}
+.cachorro .orelha{transform-box:fill-box; transition:transform .4s}
+.cachorro .orelha.e{transform-origin:85% 5%}
+.cachorro .orelha.d{transform-origin:15% 5%}
+.cachorro .lagrima{opacity:0; transition:opacity .3s}
+.triste .orelha.e{transform:rotate(-22deg)}
+.triste .orelha.d{transform:rotate(22deg)}
+.triste .lagrima{opacity:1}
+.triste .rabo{animation-play-state:paused}
+@keyframes piscar{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes rabo{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+
+/* cena 6: final */
+.aceitou .pergunta{padding-bottom:10px}
+.final{text-align:center; padding-top:0; padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.certificado{
+  position:relative; background:#FFFCF7; padding:34px 24px 40px; margin:0 6px;
+  border:3px solid var(--cereja); outline:2px dashed var(--rosado); outline-offset:-12px; rotate:1deg;
+  box-shadow:0 14px 26px -14px rgba(122,10,30,.5);
+  opacity:0; transform:translateY(30px); transition:opacity .6s,transform .7s cubic-bezier(.34,1.56,.64,1);
+}
+.mostrar .certificado{opacity:1; transform:none}
+.certificado h3{font-family:var(--serif); font-style:italic; font-size:clamp(24px,7vw,30px); color:var(--vinho); line-height:1.1; margin-bottom:16px}
+.certificado p{font-size:23px; line-height:1.3; margin-bottom:12px}
+.certificado b{color:var(--cereja)}
+.certificado .rodape{font-size:19px; color:#8a6b6b}
+.carimbo{
+  position:absolute; right:10px; bottom:-26px; padding:4px 14px; font-family:var(--serif); font-style:italic; font-weight:700;
+  font-size:26px; color:var(--cereja); border:4px double var(--cereja); border-radius:10px; background:rgba(255,252,247,.85);
+  opacity:0; transform:scale(3) rotate(-12deg); mix-blend-mode:multiply;
+}
+.carimbado .carimbo{animation:carimbo .35s cubic-bezier(.5,0,.75,0) forwards}
+.carimbado{animation:treme .3s .33s}
+@keyframes carimbo{to{opacity:.92; transform:scale(1) rotate(-12deg)}}
+@keyframes treme{25%{translate:2px 1px}50%{translate:-2px -1px}75%{translate:1px -2px}}
+.te-amo{font-size:34px; color:var(--vinho); margin-top:56px; opacity:0; transition:opacity 1s 1.4s}
+.mostrar .te-amo{opacity:1}
+
+/* chuva de coração */
+.chuva{position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden}
+.chuva svg{position:absolute; top:-40px; animation:cair linear forwards}
+@keyframes cair{to{transform:translateY(calc(100dvh + 80px)) rotate(var(--rot))}}
+
+/* botão de música */
+.musica{
+  position:fixed; z-index:45; top:calc(12px + env(safe-area-inset-top)); right:12px; width:52px; height:52px; border-radius:50%;
+  background:var(--tinta); display:none; place-items:center; box-shadow:2px 3px 0 var(--cereja);
+}
+.aberta .musica{display:grid}
+.musica svg{width:46px; animation:gira 3s linear infinite}
+.musica[aria-pressed="false"] svg{animation-play-state:paused; opacity:.6}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- filtro de traço à mão + símbolos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="tremido"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <symbol id="cor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+</svg>
+
+<button class="musica" id="musica" aria-pressed="true" aria-label="pausar música">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#2B1416"/><circle cx="24" cy="24" r="16" fill="none" stroke="#4a2a2c" stroke-width="1"/><circle cx="24" cy="24" r="11" fill="none" stroke="#4a2a2c" stroke-width="1"/><circle cx="24" cy="24" r="8" fill="#C8102E"/><use href="#cor" x="19.5" y="19.5" width="9" height="9" color="#FFF6EC"/></svg>
+</button>
+
+<!-- CENA 1 -->
+<header class="intro" id="intro">
+  <div class="coracoes-fundo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" style="left:8%;top:9%;width:26px;rotate:-15deg"><use href="#cor"/></svg>
+    <svg viewBox="0 0 24 24" style="right:10%;top:14%;width:18px;rotate:20deg"><use href="#cor"/></svg>
+    <svg viewBox="0 0 24 24" style="left:14%;bottom:16%;width:16px;rotate:10deg"><use href="#cor"/></svg>
+    <svg viewBox="0 0 24 24" style="right:7%;bottom:24%;width:30px;rotate:-8deg"><use href="#cor"/></svg>
+    <svg viewBox="0 0 24 24" style="left:46%;top:5%;width:12px"><use href="#cor"/></svg>
+    <svg viewBox="0 0 24 24" style="right:30%;bottom:7%;width:14px;rotate:25deg"><use href="#cor"/></svg>
+  </div>
+  <h1>uma cartinha<br>pra julinda
+    <svg class="rabisco" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 85C20 62 8 40 22 25 34 13 48 22 50 34 53 20 68 12 79 24 92 40 78 62 50 85 47 82 44 80 41 77" fill="none" stroke="#C8102E" stroke-width="7" stroke-linecap="round" filter="url(#tremido)" style="--d:.4s"/></svg>
+  </h1>
+  <div class="envelope" id="envelope">
+    <div class="env-fundo"></div>
+    <div class="env-carta" aria-hidden="true">pra você ♡</div>
+    <div class="env-frente"></div>
+    <div class="env-aba"></div>
+    <button class="selo" id="selo" aria-label="abrir a cartinha">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M40 4c7 0 9 5 15 6s12-2 15 4-2 11 0 17 8 10 5 16-10 4-14 9-3 13-10 15-10-4-16-4-10 6-16 3-3-10-8-14-13-3-14-10 6-10 6-16-6-12-2-17 11 0 16-5 6-14 13-14z" fill="#7A0A1E"/>
+        <circle cx="40" cy="40" r="24" fill="#93112A" stroke="#5e0716" stroke-width="2"/>
+        <use href="#cor" x="26" y="26" width="28" height="28" color="#5e0716"/>
+        <use href="#cor" x="27.5" y="27" width="25" height="25" color="#B0203A"/>
+      </svg>
+    </button>
+    <!-- cachorrinhos entram aqui via JS -->
+  </div>
+  <p class="dica">toca no selinho ↑</p>
+</header>
+
+<main class="conteudo">
+  <!-- CENA 2 -->
+  <section id="carta">
+    <span class="fita" aria-hidden="true"></span>
+    <article class="folha" id="folha">
+      <div class="cabeca"><b class="w-bloco">oi <s>julia</s> julinda,</b><span id="hoje"></span></div>
+      <p>não é aniversário, não é data especial, não é nada. eu só tava aqui pensando em você (de novo) e resolvi fazer isso.</p>
+      <p>queria te lembrar de umas coisas. primeiro: teu <span class="marca">cabelo</span> é injusto de tão bonito. segundo: teus <span class="marca">olhos</span>. não tenho nem argumento, só olho e esqueço o que ia falar. terceiro: esse teu <span class="marca">rostinho fofinho</span> que dá vontade de apertar o dia inteiro.</p>
+      <p>mas sabe o que eu mais gosto? você ser <span class="marca">engraçada</span>. a gente rindo de coisa nenhuma é tipo meu momento favorito do dia.</p>
+      <p>então é isso. só queria que você soubesse que alguém aqui é muito sortudo, e esse alguém sou eu.</p>
+      <p class="assinatura"><small>com amor,</small>seu namorado ♡</p>
+      <div class="margem" style="right:8px;top:150px;rotate:8deg" aria-hidden="true">
+        <svg class="rabisco" width="40" viewBox="0 0 100 100"><path pathLength="1" d="M50 85C20 62 8 40 22 25 34 13 48 22 50 34 53 20 68 12 79 24 92 40 78 62 50 85" fill="none" stroke="#C8102E" stroke-width="6" stroke-linecap="round" filter="url(#tremido)" style="--d:3s"/></svg>
+      </div>
+      <div class="margem" style="left:4px;bottom:60px;rotate:-10deg" aria-hidden="true">
+        <svg class="rabisco" width="34" viewBox="0 0 100 100"><path pathLength="1" d="M50 8 61 38 94 40 68 60 78 92 50 74 22 92 32 60 6 40 39 38Z" fill="none" stroke="#C8102E" stroke-width="6" stroke-linejoin="round" filter="url(#tremido)" style="--d:7s"/></svg>
+      </div>
+    </article>
+  </section>
+
+  <!-- CENA 3 -->
+  <section class="album" aria-labelledby="t-album">
+    <h2 class="titulo" id="t-album" data-revela>nosso álbum oficial
+      <svg class="rabisco" viewBox="0 0 120 50" width="90" style="display:block;margin:4px auto 0" aria-hidden="true"><path pathLength="1" d="M8 10C30 40 70 44 104 30M104 30 88 20M104 30 92 44" fill="none" stroke="#C8102E" stroke-width="4" stroke-linecap="round" filter="url(#tremido)"/></svg>
+    </h2>
+    <figure class="polaroid" data-revela>
+      <img src="assets/foto-cachorrinhos.webp" alt="nós dois com filtro de cachorrinho rosa, na frente de uma parede de tijolinho" loading="lazy" width="720" height="1280">
+      <figcaption>os cachorrinhos mais fofos do brasil</figcaption>
+    </figure>
+    <figure class="polaroid" data-revela>
+      <span class="ao-vivo">ao vivo</span>
+      <video src="assets/beijinho.mp4" poster="assets/beijinho-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="vídeo: eu dando um beijinho no teu rosto"></video>
+      <figcaption>flagra do beijinho roubado</figcaption>
+    </figure>
+    <figure class="polaroid" data-revela>
+      <img src="assets/foto-cachecol.webp" alt="nós dois com filtro de cachecol xadrez vermelho e óculos escuros" loading="lazy" width="720" height="1280">
+      <figcaption>estilosos até no frio</figcaption>
+    </figure>
+    <figure class="polaroid" data-revela>
+      <img src="assets/foto-balaclava.webp" alt="nós dois com filtro de balaclava preta num parque" loading="lazy" width="720" height="1280">
+      <figcaption>a dupla mais perigosa (de fofa)</figcaption>
+    </figure>
+  </section>
+
+  <!-- CENA 4 -->
+  <div class="contador-faixa">
+    <section class="contador" aria-live="off">
+      <p class="mao">juntos há</p>
+      <p class="dias" id="dias">0</p>
+      <p class="mao">dias</p>
+      <p class="relogio"><b id="h">0</b> horas, <b id="m">0</b> minutos e <b id="s">0</b> segundos</p>
+      <p class="e-contando">...e contando <svg class="bate" viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg></p>
+    </section>
+  </div>
+
+  <!-- CENA 5 -->
+  <section class="pergunta" id="pergunta">
+    <div class="mascotes" id="mascotes">
+      <svg class="pop" viewBox="0 0 24 24" aria-hidden="true"><use href="#cor"/></svg>
+    </div>
+    <h2 class="titulo" id="t-pergunta">você vai ser minha <em>babyzinha</em> pra sempre?</h2>
+    <div class="botoes" id="botoes">
+      <button class="btn sim" id="sim">sim ♡</button>
+      <button class="btn nao" id="nao">não</button>
+    </div>
+  </section>
+
+  <!-- CENA 6 -->
+  <section class="final" id="final" hidden>
+    <div class="certificado" id="certificado">
+      <h3>certificado oficial<br>de babyzinha</h3>
+      <p>certifico, para os devidos fins, que <b>julia (julinda)</b> é oficialmente minha <b>babyzinha pra sempre</b>.</p>
+      <p class="rodape">emitido em: <span id="emitido"></span> · válido até: <b>nunca expira</b></p>
+      <span class="carimbo">aprovado ♡</span>
+    </div>
+    <p class="te-amo">agora é oficial. te amo, julinda ♡</p>
+  </section>
+</main>
+
+<audio id="audio" src="assets/faded.mp3" loop preload="auto"></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INICIO = new Date('2026-11-07T00:00:00-03:00');
+
+// cachorrinhos (inspirados no filtro da foto)
+function cachorro(tipo){
+  const ela = tipo === 'ela';
+  const cabelo = ela ? '<path d="M22 60C20 28 40 14 60 14s40 14 38 46l4 62-18-10-24-14-24 14-18 10z" fill="#2B1416"/>' : '';
+  const enfeite = ela
+    ? '<g transform="translate(84 26) rotate(18)"><path d="M0 0-15-10v20zM0 0l15-10v20z" fill="#C8102E" stroke-width="2.4"/><circle r="4.5" fill="#C8102E" stroke-width="2.4"/></g>'
+    : '<path d="M28 42c6-20 58-26 66 0l-8-6-3 10-8-12-5 12-8-14-6 13-7-12-5 12z" fill="#3a2220"/>';
+  return `<svg class="cachorro ${tipo}" viewBox="0 0 120 140" aria-hidden="true">
+  <g filter="url(#tremido)" stroke="#2B1416" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="rabo" d="M${ela ? 32 : 88} 116q${ela ? -18 : 18}-6 ${ela ? -16 : 16}-26" fill="none"/>
+    ${cabelo}
+    <ellipse cx="60" cy="114" rx="28" ry="20" fill="#FFF1E2"/>
+    <ellipse cx="60" cy="62" rx="38" ry="35" fill="#FFF1E2"/>
+    <path class="orelha e" d="M30 38C14 42 10 72 20 86c10 0 16-20 18-40z" fill="#F4B6B9"/>
+    <path class="orelha d" d="M90 38c16 4 20 34 10 48-10 0-16-20-18-40z" fill="#F4B6B9"/>
+    ${enfeite}
+    <g class="olhos" stroke="none" fill="#2B1416"><circle cx="46" cy="62" r="4.6"/><circle cx="74" cy="62" r="4.6"/><circle cx="47.5" cy="60.5" r="1.4" fill="#fff"/><circle cx="75.5" cy="60.5" r="1.4" fill="#fff"/></g>
+    <ellipse cx="37" cy="74" rx="7" ry="4" fill="#F4B6B9" stroke="none"/>
+    <ellipse cx="83" cy="74" rx="7" ry="4" fill="#F4B6B9" stroke="none"/>
+    <path d="M60 79c-3-4-9-2-7 3 2 3 7 5 7 5s5-2 7-5c2-5-4-7-7-3z" fill="#7A0A1E" stroke-width="1.6"/>
+    <path d="M52 90q4 4 8 0 4 4 8 0" fill="none" stroke-width="2.4"/>
+    <path class="lagrima" d="M77 68q-5 8 0 10 5-2 0-10z" fill="#9CCBF0" stroke="none"/>
+  </g></svg>`;
+}
+$('#envelope').insertAdjacentHTML('beforeend', cachorro('ela') + cachorro('ele'));
+$('#mascotes').insertAdjacentHTML('beforeend', cachorro('ela') + cachorro('ele'));
+setTimeout(() => $('.intro .rabisco').classList.add('visivel'), 150);
+
+const hoje = new Date().toLocaleDateString('pt-BR', {day:'numeric', month:'long'});
+$('#hoje').textContent = hoje;
+$('#emitido').textContent = new Date().toLocaleDateString('pt-BR');
+
+// abrir o envelope
+const audio = $('#audio'), btnMusica = $('#musica');
+$('#selo').addEventListener('click', () => {
+  document.body.classList.add('abrindo');
+  audio.volume = 0;
+  audio.play().then(() => {
+    let v = 0; const t = setInterval(() => { v = Math.min(.6, v + .03); audio.volume = v; if (v >= .6) clearInterval(t); }, 100);
+  }).catch(() => btnMusica.setAttribute('aria-pressed', 'false'));
+  setTimeout(() => {
+    document.body.classList.add('aberta');
+    $('video').play().catch(() => {});
+    requestAnimationFrame(() => $('#carta').scrollIntoView({behavior: reduzido ? 'auto' : 'smooth'}));
+  }, reduzido ? 0 : 1700);
+}, {once:true});
+
+btnMusica.addEventListener('click', () => {
+  const tocando = !audio.paused;
+  tocando ? audio.pause() : audio.play();
+  btnMusica.setAttribute('aria-pressed', String(!tocando));
+  btnMusica.setAttribute('aria-label', tocando ? 'tocar música' : 'pausar música');
+});
+
+// carta "se escrevendo": cada palavra entra em sequência
+let n = 0;
+document.querySelectorAll('.folha p, .folha .w-bloco').forEach(el => {
+  [...el.childNodes].forEach(no => {
+    if (no.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      no.textContent.split(/(\s+)/).forEach(parte => {
+        if (!parte) return;
+        if (/^\s+$/.test(parte)) return frag.append(parte);
+        const s = document.createElement('span');
+        s.className = 'w'; s.style.setProperty('--d', (n++ * 0.045) + 's'); s.textContent = parte;
+        frag.append(s);
+      });
+      no.replaceWith(frag);
+    } else {
+      no.classList.add('w'); no.style.setProperty('--d', (n++ * 0.045) + 's');
+    }
+  });
+});
+
+// revelar ao entrar na tela
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add(e.target.id === 'folha' ? 'escrita' : 'visivel');
+  if (e.target.id === 'folha') e.target.querySelectorAll('.rabisco').forEach(r => r.classList.add('visivel'));
+  obs.unobserve(e.target);
+}), {threshold: .2});
+document.querySelectorAll('[data-revela], #folha').forEach(el => obs.observe(el));
+
+// polaroid: mexe e solta coraçõezinhos
+function coracao(cor){ return `<svg viewBox="0 0 24 24" style="color:${cor}"><use href="#cor"/></svg>`; }
+document.querySelectorAll('.polaroid').forEach(p => p.addEventListener('click', e => {
+  p.classList.remove('mexe'); void p.offsetWidth; p.classList.add('mexe');
+  const r = p.getBoundingClientRect();
+  for (let i = 0; i < 3; i++) {
+    const c = document.createElement('span');
+    c.className = 'sobe'; c.innerHTML = coracao('#C8102E');
+    c.style.left = (e.clientX - r.left - 11 + (i - 1) * 22) + 'px';
+    c.style.top = (e.clientY - r.top - 11) + 'px';
+    c.style.animationDelay = i * 0.12 + 's';
+    p.append(c); setTimeout(() => c.remove(), 1500);
+  }
+}));
+
+// contador
+function tick(){
+  let d = Math.max(0, Math.floor((Date.now() - INICIO) / 1000));
+  $('#dias').textContent = Math.floor(d / 86400); d %= 86400;
+  $('#h').textContent = Math.floor(d / 3600); d %= 3600;
+  $('#m').textContent = Math.floor(d / 60);
+  $('#s').textContent = d % 60;
+}
+tick(); setInterval(tick, 1000);
+
+// a pergunta
+const sim = $('#sim'), nao = $('#nao'), botoes = $('#botoes'), mascotes = $('#mascotes');
+const falas = ['tem certeza?', 'pensa bem, julinda', 'erro 404: opção não encontrada', 'os cachorrinhos vão chorar 🥺', 'tá bom, vira sim então'];
+let fugas = 0, virouSim = false, virouEm = 0, tristeT;
+
+function foge(){
+  if (virouSim) return;
+  if (fugas === falas.length) {
+    virouSim = true; virouEm = performance.now();
+    nao.textContent = 'sim ♡'; nao.className = 'btn sim fugindo'; nao.style.transform = '';
+    mascotes.classList.remove('triste');
+    return;
+  }
+  nao.textContent = falas[fugas++];
+  nao.classList.add('fugindo');
+  const area = botoes.getBoundingClientRect(), b = nao.getBoundingClientRect(), s = sim.getBoundingClientRect();
+  let x, y, tent = 0;
+  do { // sorteia um lugar que não fica em cima do "sim"
+    x = Math.random() * Math.max(0, area.width - b.width);
+    y = Math.random() * Math.max(0, area.height - b.height);
+  } while (++tent < 20 && x < s.right - area.left + 8 && x + b.width > s.left - area.left - 8 && y < s.bottom - area.top + 8);
+  nao.style.left = x + 'px'; nao.style.top = y + 'px';
+  nao.style.transform = `scale(${1 - fugas * 0.07})`;
+  sim.style.transform = `scale(${1 + fugas * 0.12})`;
+  mascotes.classList.add('triste');
+  clearTimeout(tristeT); tristeT = setTimeout(() => mascotes.classList.remove('triste'), 1600);
+}
+nao.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') foge(); });
+nao.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !virouSim) { e.preventDefault(); foge(); } });
+nao.addEventListener('click', e => {
+  // o toque que transformou o botão também gera um click: ignora esse
+  if (virouSim) { if (performance.now() - virouEm > 400) aceitar(); }
+  else if (e.detail === 0) foge(); // teclado
+});
+sim.addEventListener('click', aceitar);
+
+function aceitar(){
+  if (document.body.classList.contains('aceitou')) return;
+  document.body.classList.add('aceitou');
+  clearTimeout(tristeT);
+  mascotes.classList.remove('triste');
+  mascotes.classList.add('beijo');
+  botoes.style.visibility = 'hidden';
+  botoes.style.height = '0';
+  $('#t-pergunta').innerHTML = 'eu <em>sabia</em> ♡';
+  if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+  if (!reduzido) chuva();
+  const fim = $('#final');
+  fim.hidden = false;
+  setTimeout(() => {
+    fim.classList.add('mostrar');
+    fim.scrollIntoView({behavior: reduzido ? 'auto' : 'smooth', block: 'center'});
+    setTimeout(() => $('#certificado').classList.add('carimbado'), 900);
+  }, 1300);
+}
+
+function chuva(){
+  const c = document.createElement('div'); c.className = 'chuva'; c.setAttribute('aria-hidden', 'true');
+  const cores = ['#C8102E', '#7A0A1E', '#F4B6B9', '#E8475F', '#FBDADB'];
+  for (let i = 0; i < 40; i++) {
+    const t = 14 + Math.random() * 22;
+    c.insertAdjacentHTML('beforeend', coracao(cores[i % cores.length]));
+    const h = c.lastElementChild;
+    h.style.cssText += `left:${Math.random() * 100}vw;width:${t}px;height:${t}px;animation-duration:${2.6 + Math.random() * 2}s;animation-delay:${Math.random() * 1.5}s;--rot:${Math.random() * 540 - 270}deg`;
+  }
+  document.body.append(c);
+  setTimeout(() => c.remove(), 7000);
+}
+</script>
+</body>
+</html>

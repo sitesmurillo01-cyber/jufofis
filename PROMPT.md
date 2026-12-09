@@ -1,0 +1,174 @@
+# Prompt — "uma cartinha pra julinda" 💌
+
+> Prompt de produção da cartinha digital. Escrito antes de codar; o site em `index.html` é a execução dele.
+
+---
+
+## 0. Contexto
+
+Crie uma **cartinha digital de amor**, de página única, que um garoto vai mandar por link (hospedada na Vercel) para a namorada, **Julia** (apelido: **julinda**). Eles namoram desde **07/11/2026**. Não é uma data especial: é uma cartinha **"só por mandar"**, aleatória, do tipo "lembrei de você e quis te fazer sorrir". O tom é **adolescente, leve, fofo e engraçadinho**, nunca formal nem meloso demais.
+
+Ela vai abrir **no celular**, provavelmente pelo WhatsApp ou Instagram (navegador embutido). Então tudo é **mobile-first** e tem que funcionar em uma tela de 360×640 ou mais, com uma mão, sem zoom.
+
+## 1. Material disponível
+
+| Arquivo | O que é | Como usar |
+|---|---|---|
+| `foto-cachorrinhos.webp` | Selfie dos dois com filtro de cachorrinho rosa (orelhas e focinho rosas, coraçõezinhos), parede de tijolinho laranja | Polaroid principal. **É a inspiração dos mascotes** (ver §4) |
+| `foto-cachecol.webp` | Os dois com filtro de cachecol xadrez vermelho e óculos escuros estilosos | Polaroid "estilosos no frio". O xadrez vermelho combina com a paleta |
+| `foto-balaclava.webp` | Os dois com filtro de balaclava preta, num parque com palmeiras | Polaroid "a dupla mais perigosa (de fofa)" |
+| `beijinho.mp4` | Vídeo de 3s, sem som, 360×640: ele dá um beijinho no rosto dela, que está com filtro de balaclava | **Polaroid viva** em loop, mudo, autoplay e `playsinline` |
+| `faded.mp3` | Alan Walker, "Faded" | Trilha de fundo. Começa **quando ela toca no envelope** (gesto do usuário = autoplay liberado). Fade-in suave e botão de mutar |
+
+O que ele ama nela, para entrar na carta: **o cabelo, os olhos, o rostinho fofinho e ela ser engraçada**.
+
+## 2. Direção de arte: "papelaria de quarto, tinta vermelha"
+
+### Referências pesquisadas
+- **Scrapbook / sticker UI**: linhas imperfeitas, ícones rabiscados, textura de papel, letra manuscrita, anotações brincalhonas ([daisyUI trends: scrapbook-sticker-ui](https://trends.daisyui.com/trend/scrapbook-sticker-ui/)).
+- **Polaroids tortinhas presas com fita** (washi tape) e papel rasgado com `clip-path` ([Retro Scrapbook playground](https://drjulsgilliam.github.io/HTML-CSS-Visual-Playground/retro-scrapbook.html)).
+- **Estética de scrapbook**: cada elemento parece um recorte de papel, acompanhado de desenhos e letras feitas à mão ([Designmodo: Scrapbook style](https://designmodo.com/scrapbook-website-design)).
+- **Envelope interativo** que abre e solta a carta ([DEV: Envelope of love](https://dev.to/vaibhav_rathod_51969d61cb/envelope-of-love-1ch7), [Medium: interactive envelope](https://medium.com/web-for-you/how-to-make-a-interactive-envelope-9df970614eea)).
+- **Pergunta final com o botão "não" que foge** e o "sim" que cresce, um clássico das cartinhas virais ([dev.to](https://dev.to/saurabhnemade/valentine-day-ask-your-girlfriend-out-in-a-geeky-way-m61), [github wannabemyvalentine](https://github.com/izabela-marcinkowska/wannabemyvalentine)). Aqui ele ganha uma **reviravolta própria** (ver §5.6).
+
+### A sensação
+Parece que ele **fez à mão no quarto**: um papel de caderno com caneta vermelha, polaroids coladas com fitinha, rabiscos de coração na margem, um selo de cera. Tudo **levemente torto**, como se uma pessoa tivesse feito. **Não** pode parecer um template de app nem "site gerado por IA".
+
+### Paleta: vermelho romântico, quente e de papel
+```
+--papel:      #FFF6EC   (fundo, creme quente)
+--papel-2:    #F6E6D6   (sombra/dobra do papel)
+--cereja:     #C8102E   (vermelho principal, tinta da caneta, envelope)
+--vinho:      #7A0A1E   (sombras do vermelho, texto de destaque)
+--rosado:     #F4B6B9   (bochechas, orelhas dos mascotes, fita)
+--blush:      #FBDADB   (fundos suaves)
+--tinta:      #2B1416   (texto, quase preto e quente, nunca #000)
+--fita:       rgba(200,16,46,.18) com listras (washi tape)
+```
+O vermelho é **tinta e recorte**, não gradiente neon. Use bastante creme e respiro, com o vermelho como protagonista.
+
+### Tipografia (Google Fonts, só 2)
+- **"Caveat"**: a letra manuscrita do namorado, usada na carta, nas legendas e nos rabiscos. Pesos 500 a 700.
+- **"Fraunces"** (itálico, *soft*, `opsz` alto): títulos e números grandes do contador. É uma serifa arredondada e charmosa, que contrasta com a letra à mão.
+- Fallback: `cursive` e `Georgia, serif`.
+
+### Proibido (anti "AI slop")
+- ❌ Gradiente roxo/azul, glassmorphism, blur de vidro, neon, "✨ sparkles" genéricos
+- ❌ Fonte Inter/Roboto/Poppins, cards de cantos arredondados com sombra cinza padrão
+- ❌ Emoji usado como ícone de interface. Use **SVG desenhado à mão** (traço irregular). Emoji só dentro do texto da carta, com moderação, como um adolescente escreveria
+- ❌ Texto em gradiente, botões "pill" brilhantes, partículas aleatórias por toda a tela
+- ❌ Frases de cartão de loja ("você é a luz da minha vida"). A carta tem que soar como ELE falando
+
+### Texturas e detalhes
+- Grão de papel com **SVG `feTurbulence`** inline, em opacidade baixa, no `body`
+- Folha da carta: **papel de caderno** (pautas azul-clarinho bem suaves e **margem vermelha**), com borda inferior **rasgada** (`clip-path` em zigue-zague irregular)
+- Polaroids: moldura branca-creme, base mais larga, rotação de −4° a +5°, **fita washi listrada** atravessando o topo, sombra quente e curta
+- Rabiscos SVG (corações tortos, estrelinhas, setinhas, espiral) **se desenham sozinhos** quando entram na tela (`stroke-dasharray` + `stroke-dashoffset`)
+
+## 3. Estrutura (rolagem vertical, 6 cenas)
+
+### Cena 1: O envelope (tela cheia, 100dvh)
+- Fundo creme com grão e uns 6 coraçõezinhos rabiscados, bem espalhados e discretos
+- Título manuscrito: **"uma cartinha pra julinda"**, com um coração rabiscado se desenhando ao lado
+- **Envelope vermelho cereja** (CSS puro): corpo, aba triangular de cima e abas laterais com tons diferentes de vermelho. No centro, um **selo de cera** vinho com um coração em relevo, irregular e com borda "derretida"
+- Os **dois cachorrinhos-mascote** (ver §4) espiam por trás do envelope
+- Dica: "*toca no selinho* ↓", em Caveat, pulsando bem devagar
+- **Ao tocar**: o selo dá um "pop" (escala e rotação), a aba abre com `rotateX(180deg)` (perspective), a carta sobe de dentro do envelope, a música começa com fade-in de 0 a 0.6 em 2s, a tela rola suavemente até a carta e o envelope some
+
+### Cena 2: A carta
+- Folha de caderno com margem vermelha, levemente rotacionada (−1°), presa no topo por fita
+- Cabeçalho manuscrito: "julinda," e no canto a data de hoje, escrita por extenso em minúsculas (ex.: "9 de dezembro")
+- O texto aparece **linha por linha, como se fosse escrito na hora**: cada parágrafo é revelado com `clip-path: inset(0 100% 0 0)` → `inset(0 0 0 0)`, da esquerda pra direita, com atraso escalonado, disparado por IntersectionObserver
+- Algumas palavras são **sublinhadas a caneta** (SVG ondulado que se desenha) e **um "erro riscado"** dá o toque humano (ex.: ~~linda~~ julinda)
+- Doodles na margem: coração, estrelinha, setinha apontando "você ↓"
+- Assinatura no final: "com amor, **seu namorado**" + rabisco de coração
+
+**Texto da carta** (tom de garoto adolescente, carinhoso e engraçadinho):
+
+> julinda,
+>
+> não é aniversário, não é data especial, não é nada. eu só tava aqui pensando em você (de novo) e resolvi fazer isso.
+>
+> queria te lembrar de umas coisas. primeiro: teu cabelo é injusto de tão bonito. segundo: teus olhos. não tenho nem argumento, só olho e esqueço o que ia falar. terceiro: esse teu rostinho fofinho que dá vontade de apertar o dia inteiro.
+>
+> mas sabe o que eu mais gosto? você ser engraçada. a gente rindo de coisa nenhuma é tipo meu momento favorito do dia.
+>
+> então é isso. só queria que você soubesse que alguém aqui é muito sortudo, e esse alguém sou eu.
+>
+> com amor,
+> seu namorado ♡
+
+### Cena 3: Nosso álbum (polaroids)
+- Título: "*nosso álbum oficial*" com uma setinha rabiscada
+- Quatro polaroids empilhadas em zigue-zague (uma à esquerda, a próxima à direita, sobrepondo um pouco), cada uma com legenda manuscrita:
+  1. foto-cachorrinhos → "*os cachorrinhos mais fofos do brasil*"
+  2. beijinho.mp4 (vídeo em loop) → "*flagra do beijinho roubado*" + selo "AO VIVO" vermelho rabiscado
+  3. foto-cachecol → "*estilosos até no frio*"
+  4. foto-balaclava → "*a dupla mais perigosa (de fofa)*"
+- Entram com animação **"colando no papel"**: vêm de escala 1.15 e rotação maior, assentam com um leve quique, ao entrar na tela
+- **Ao tocar** numa polaroid: ela dá um "wiggle" e solta 3 coraçõezinhos que sobem
+- Imagens com `loading="lazy"`, `aspect-ratio` fixo (sem pulo de layout), `object-fit: cover` e `alt` descritivo
+
+### Cena 4: O contador
+- Fundo vermelho cereja com textura, texto creme: um **"bilhete" vermelho** rasgado nas bordas de cima e de baixo
+- "juntos há" (Caveat) / **número gigante de dias** (Fraunces itálico) / "dias" (Caveat)
+- Embaixo, menor: "**X** horas, **Y** minutos e **Z** segundos..." atualizando a cada segundo, e depois "**...e contando** ♡" escrito à mão
+- Cálculo ao vivo desde `2026-11-07T00:00:00-03:00` (horário de Brasília), **sempre correto** em qualquer dia em que ela abrir
+- Um coração rabiscado batendo (`scale` 1 → 1.12, ritmo de batimento: duas batidas e uma pausa)
+
+### Cena 5: A pergunta
+- Fundo creme. Os dois mascotes sentados lado a lado, olhando pra ela
+- Pergunta em Fraunces itálico: **"você vai ser minha babyzinha pra sempre?"**
+- Dois botões que parecem **recortes de papel** (borda irregular, sombra dura deslocada, leve rotação):
+  - **"sim ♡"**: vermelho cereja, texto creme
+  - **"não"**: creme com borda tinta
+- **A brincadeira do "não"**:
+  1. Ao tocar (ou chegar perto, no desktop), o "não" **foge** para uma posição aleatória dentro da área da pergunta, sem sair da tela
+  2. A cada fuga, o texto do "não" muda: "não" → "tem certeza?" → "pensa bem, julinda" → "erro 404: opção não encontrada" → "os cachorrinhos vão chorar 🥺" → "tá bom, vira sim então"
+  3. A cada fuga, o "não" **encolhe** e o "sim" **cresce** um pouco
+  4. Na última fuga, o "não" **vira um segundo "sim ♡"**
+  5. Um dos mascotes faz carinha triste (as orelhas abaixam) a cada "não" e volta a ficar feliz no "sim"
+
+### Cena 6: O "sim" (a recompensa)
+Ao tocar em "sim":
+1. **Chuva de coraçõezinhos** em SVG (variações de vermelho e rosado, tamanhos e rotações diferentes) caindo por ~4s. São 40 corações, sem lib externa
+2. Os **dois mascotes correm um até o outro** e dão um **beijinho de focinho**, e um coração "pop" aparece entre eles (é a homenagem ao vídeo do beijinho)
+3. Aparece o **"certificado oficial de babyzinha"**: um papel creme com borda vermelha ondulada, título em Fraunces, e o texto:
+   > certifico, para os devidos fins, que **julia (julinda)** é oficialmente minha **babyzinha pra sempre**.
+   > emitido em: [data de hoje] · válido até: **nunca expira**
+4. Um **carimbo vermelho** "APROVADO ♡" bate no certificado: entra em escala 3 e opacidade 0, bate em escala 1 com rotação de −12°, e a tela treme levemente (`translate` de 2px)
+5. Vibração curta no celular (`navigator.vibrate([30,40,30])`, se disponível)
+6. Linha final: "*agora é oficial. te amo, julinda* ♡"
+
+## 4. Mascotes originais: "os cachorrinhos"
+
+Inspirados no filtro da primeira foto (orelhas e focinho rosas). Dois **cachorrinhos redondinhos** em SVG inline, com traço manuscrito irregular:
+- Cabeça oval creme, **orelhas caídas rosadas**, olhinhos de pontinho, **bochechas rosadas**, focinho marrom-vinho em forma de coração, corpinho pequeno
+- **Ela**: uma mecha de cabelo comprido escuro (é o cabelo que ele ama) e um lacinho vermelho
+- **Ele**: uma franjinha bagunçada (como o cabelo dele)
+- Animações: piscar a cada ~4s (`scaleY` nos olhos), balançar o rabinho, e orelhas que abaixam quando ficam tristes
+- São usados no envelope (espiando), na pergunta (sentados) e no final (beijinho)
+
+## 5. Requisitos técnicos
+
+- **Um único `index.html`** com CSS e JS inline, sem framework, sem build, sem dependências. A pasta `assets/` tem as mídias
+- Fotos otimizadas: largura máxima de 900px, WebP de qualidade ~78 e menos de 120KB cada
+- `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`, `100dvh` e `env(safe-area-inset-*)`
+- Meta tags de **preview do link** (`og:title` "uma cartinha pra julinda 💌", `og:description` "abre com carinho", `og:image` = foto dos cachorrinhos), porque é o que aparece no WhatsApp
+- `theme-color` vermelho cereja e favicon SVG de coração
+- Áudio: `<audio loop preload="auto">` que só toca depois do toque no envelope. Botão flutuante redondo no canto superior direito (um disquinho de vinil com coração) para pausar/tocar, com `aria-label`
+- Vídeo: `muted autoplay loop playsinline` (obrigatório para o autoplay no iOS)
+- `prefers-reduced-motion`: desliga a chuva de corações, o tremor e os quiques (o conteúdo continua todo lá)
+- Áreas de toque de no mínimo 44px, contraste AA e `alt` em todas as fotos
+- Sem scroll horizontal em nenhum momento (`overflow-x: clip`)
+- Leve: tirando a música, a página toda pesa menos de 1MB
+
+## 6. Checklist de aceite
+- [ ] Abre bonito num iPhone SE (375×667) e num Android de 360px
+- [ ] Tocar no selo abre o envelope e a música começa
+- [ ] O texto da carta "se escreve" ao rolar
+- [ ] As 4 polaroids aparecem e o vídeo roda em loop sem som
+- [ ] O contador mostra os dias corretos desde 07/11/2026 e os segundos andam
+- [ ] O "não" foge, muda de texto, encolhe e vira "sim" no fim
+- [ ] O "sim" mostra chuva de corações, o beijinho dos mascotes, o certificado e o carimbo
+- [ ] Nada parece template: papel, tinta vermelha, rabiscos e coisas tortinhas
