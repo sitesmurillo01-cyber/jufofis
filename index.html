@@ -674,6 +674,17 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
         <li class="pendurada">
           <div class="pendura">
             <span class="pregador" aria-hidden="true"></span>
+            <button class="cartao" aria-label="virar a foto: bigodudos">
+              <span class="giro">
+                <span class="frente"><img src="assets/foto-bigodudos.webp" alt="nós dois com filtro de bigodinho" loading="lazy" width="720" height="1280"><span class="leg">bigodudos</span></span>
+                <span class="verso"><span>a gente de bigode kkkkk vc fica linda até de bigode</span><span class="assin">murillo ♡</span></span>
+              </span>
+            </button>
+          </div>
+        </li>
+        <li class="pendurada">
+          <div class="pendura">
+            <span class="pregador" aria-hidden="true"></span>
             <button class="cartao" aria-label="virar a foto: spa day">
               <span class="giro">
                 <span class="frente"><img src="assets/foto-spa.webp" alt="nós dois com toalha na cabeça e óculos" loading="lazy" width="720" height="1280"><span class="leg">spa day</span></span>
@@ -729,7 +740,7 @@ section{padding:56px 20px; max-width:480px; margin:0 auto; position:relative}
     </ul>
     <div class="nav-varal">
       <button class="seta" id="ant" aria-label="foto anterior">←</button>
-      <p class="contagem" id="contagem" aria-live="polite">1 de 11</p>
+      <p class="contagem" id="contagem" aria-live="polite">1 de 12</p>
       <button class="seta" id="prox" aria-label="próxima foto">→</button>
     </div>
   </div>
@@ -1100,12 +1111,24 @@ console.assert(mesversario(Date.UTC(2027, 10, 7, 15)) === 'falta 1 dia pro mêsv
 $('#mes').textContent = mesversario(Date.now());
 $('#mes').classList.toggle('hoje', $('#mes').textContent.startsWith('hoje'));
 
+// vídeo: toca e abre em tela cheia (no iPhone só webkitEnterFullscreen funciona em <video>)
+function abreVideo(v){
+  v.muted = true; v.play().catch(() => {});
+  const fs = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
+  if (fs) try { const r = fs.call(v); if (r && r.catch) r.catch(() => {}); } catch {}
+}
+document.querySelectorAll('.polaroid video').forEach(v => v.addEventListener('click', () => abreVideo(v)));
+
 // varal de fotinhas
 const varal = $('#varal'), fotos = [...varal.children];
 let atual = -1;
 fotos.forEach((li, i) => {
   li.style.setProperty('--i', i);
-  li.querySelector('.cartao').addEventListener('click', () => i === atual ? li.classList.toggle('virada') : irPara(i));
+  li.querySelector('.cartao').addEventListener('click', () => {
+    if (i !== atual) return irPara(i);
+    const v = li.querySelector('video');
+    v ? abreVideo(v) : li.classList.toggle('virada');
+  });
 });
 $('#ant').addEventListener('click', () => irPara(atual - 1));
 $('#prox').addEventListener('click', () => irPara(atual + 1));
